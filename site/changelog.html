@@ -55,11 +55,12 @@
     </div>
 
     <section class="grp" id="new" data-rail="new in" aria-labelledby="h-new" style="padding-top:56px">
-      <h2 id="h-new">New in <span id="newv">1.6</span>.</h2>
+      <h2 id="h-new">New in <span id="newv">1.8</span>.</h2>
       <div class="ws news">
         <div class="rels" role="tablist" aria-label="Releases">
           <span class="era" aria-hidden="true">1.x</span>
-          <button type="button" role="tab" id="nt-16" aria-controls="new-1.6" aria-selected="true" data-v="1.6"><b>1.6</b><span>a desk in one command</span></button>
+          <button type="button" role="tab" id="nt-18" aria-controls="new-1.8" aria-selected="true" data-v="1.8"><b>1.8</b><span>measured fairly</span></button>
+          <button type="button" role="tab" id="nt-16" aria-controls="new-1.6" aria-selected="false" tabindex="-1" data-v="1.6"><b>1.6</b><span>a desk in one command</span></button>
           <button type="button" role="tab" id="nt-15" aria-controls="new-1.5" aria-selected="false" tabindex="-1" data-v="1.5"><b>1.5</b><span>looks in one call</span></button>
           <button type="button" role="tab" id="nt-14" aria-controls="new-1.4" aria-selected="false" tabindex="-1" data-v="1.4"><b>1.4</b><span>your desktop in a box</span></button>
           <button type="button" role="tab" id="nt-13" aria-controls="new-1.3" aria-selected="false" tabindex="-1" data-v="1.3"><b>1.3</b><span>any Hyprland</span></button>
@@ -80,6 +81,15 @@
           <button type="button" role="tab" id="nt-010" aria-controls="new-0.1.0" aria-selected="false" tabindex="-1" data-v="0.1.0"><b>0.1.0</b><span>the first</span></button>
         </div>
         <div>
+          <div class="rel" id="new-1.8" role="tabpanel" aria-labelledby="nt-18" tabindex="0">
+            <p class="rmeta"><b>1.8.0</b> · 2026-12-04 · measured fairly · <a href="#v1.8.0">changelog →</a></p>
+            <ul class="hls">
+              <li><h3>Who else was drawing</h3><p><code>gpu</code> and <code>frames</code> end with what shared the box's GPU while they measured: the other boxes on it, with their engine time, and your desktop when its compositor drives a screen from it. Read from <code>/proc</code>; nothing is asked of another box. A jailed agent sees only its own boxes.</p><pre><span class="p">$ </span>omabox gpu 10</pre></li>
+              <li><h3>The action, marked</h3><p><code>frames -- ACTION</code> says when the action started and returned, on the clock of every frame, and splits the late frames into those during it and those in the hold after. A screen redrawn at a steady 30 Hz is said as that pace, and late is counted against it.</p><pre><span class="p">$ </span>omabox frames --json -- keys super+Tab</pre></li>
+              <li><h3>A hang, said</h3><p>While Hyprland's not-responding dialog is up for an app, <code>wait still</code> and <code>wait change</code> aren't satisfied, <code>shot</code> warns, <code>look</code> lists it and every action's <code>--wait</code> line says so.</p><pre><span class="p">$ </span>omabox wait --timeout 90s window myapp</pre></li>
+              <li><h3>A scene that lands</h3><p>A scene file can name the workspace on screen and the window focused once it is set; windows open in the file's order, so dwindle splits them that way. An empty scene starts a box on a workspace of your choice.</p><pre><span class="p">$ </span>echo '{"windows": [], "show": 3}' | omabox up --scene -</pre></li>
+            </ul>
+          </div>
           <div class="rel" id="new-1.6" role="tabpanel" aria-labelledby="nt-16" tabindex="0">
             <p class="rmeta"><b>1.6.0</b> · 2026-11-26 · a desk in one command · <a href="#v1.6.0">changelog →</a></p>
             <ul class="hls">
@@ -242,7 +252,7 @@
 
     <section class="grp" id="log" data-rail="every change" aria-labelledby="h-log">
       <h2 id="h-log">Every change, <i>release by release.</i></h2>
-      <p class="lead">omabox's <a href="<!-- changelog-url -->">CHANGELOG.md</a> at omabox <span class="ver">1.6.1</span>, the latest
+      <p class="lead">omabox's <a href="<!-- changelog-url -->">CHANGELOG.md</a> at omabox <span class="ver">1.8.0</span>, the latest
         release when this site was built. Update with <code>git pull &amp;&amp; ./install.sh</code>.</p>
       <div class="log" style="margin-top:12px">
         <!-- changelog -->

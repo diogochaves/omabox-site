@@ -432,6 +432,13 @@ aijail.io's plain narrative and compare page as a reference.
   `snapshot`/`diff before` examples stay: `diff --seed` on a desk box still lists what the desk's own
   plugins write once its shell runs. The new examples' arguments were checked against 1.6.1 in a box;
   /safety's "Tested with ai-jail 3.3.0 and omabox 1.5.3" captions stay, the recipes were not run again.
+- **For 1.8.0** (reviewed 2026-12-04, with 1.7.0; nothing measured again): Omarchy 4.0 runs no Omarchy box
+  since 1.8.0 (plain ones only), so /install, /desktops, the home page's install band and `/install.md`
+  say "Omarchy 4.5 or later", with 4.6's release candidate tested (1.7.0). "New in 1.8" on the home page
+  and /changelog: what shared the GPU (`gpu`, `frames`), `frames -- ACTION`'s marks and steady pace, the
+  not-responding dialog said by `wait`/`shot`/`look`, and `scene`'s `show`/`focus`. 1.7.0 is fixes for
+  Omarchy 4.6 and gets no tab. New contributor: OmarGonD (omabox#503). `up --scene -` with an empty
+  scene and `gpu`'s shared line checked against 1.8.0 in a box.
 
 ## Open
 

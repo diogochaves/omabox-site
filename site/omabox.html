@@ -374,7 +374,7 @@
 <main id="top">
   <div class="wrap">
     <div class="hero">
-      <div class="hero-h"><a class="pill" href="#new"><b>1.6</b>New: omabox scene, a known desk in one command →</a>
+      <div class="hero-h"><a class="pill" href="#new"><b>1.8</b>New: frames and gpu say who else shared the GPU →</a>
         <h1>Let your agents see what they build. <i>Your desktop stays yours.</i></h1></div>
       <div class="hero-b">
         <div><p class="lead">omabox gives each coding agent an invisible Hyprland desktop of its own, where it opens, clicks and screenshots its work: one per agent, gone when the agent is.</p>
@@ -598,6 +598,7 @@ window: app "Preferences" 640x480 (floating)</span>
             <!-- contributors: build.mjs replaces this list with the omabox repo's, people only -->
             <li><a href="https://github.com/btsouth" title="btsouth"><img src="media/avatar-btsouth.jpg" alt="btsouth" width="38" height="38" loading="lazy"></a></li>
             <li><a href="https://github.com/diogochaves" title="diogochaves"><img src="media/avatar-diogochaves.jpg" alt="diogochaves" width="38" height="38" loading="lazy"></a></li>
+            <li><a href="https://github.com/OmarGonD" title="OmarGonD"><img src="media/avatar-omargond.jpg" alt="OmarGonD" width="38" height="38" loading="lazy"></a></li>
             <li><a href="https://github.com/overp0werj0int" title="overp0werj0int"><img src="media/avatar-overp0werj0int.jpg" alt="overp0werj0int" width="38" height="38" loading="lazy"></a></li>
             <!-- /contributors -->
             <li><span class="you2" title="you">+</span></li>
@@ -612,7 +613,7 @@ window: app "Preferences" 640x480 (floating)</span>
       <h2>Three minutes. <i>Then ask your agent.</i></h2>
       <div class="icmd"><code>git clone https://github.com/diogochaves/omabox &amp;&amp; cd omabox &amp;&amp; ./install.sh</code><button type="button" data-copy>Copy</button></div>
       <ul class="where">
-        <li><b>Omarchy 4.5</b><span>boxes are Omarchy's desktop</span></li>
+        <li><b>Omarchy 4.5 or later</b><span>boxes are Omarchy's desktop</span></li>
         <li><b>Arch, Fedora 45, Debian sid, openSUSE Tumbleweed</b><span>plain boxes, your shell if you want one</span></li>
         <li><b>Hyprland 0.56+</b><span>with its Lua config</span></li>
         <li><b>AMD, Intel or NVIDIA</b><span>a GPU render node</span></li>
@@ -623,23 +624,23 @@ window: app "Preferences" 640x480 (floating)</span>
 
     <section id="new" aria-labelledby="h-new">
       <div class="head split">
-        <div><span class="wsl"><b>9</b>new in</span><h2 id="h-new">New in 1.6. <i>A desk in one command.</i></h2></div>
-        <div><p class="lead"><span class="rmeta"><b>1.6.0</b> · 2026-11-26 ·</span> What each release added that you would notice is on the <a href="changelog.html">changelog</a>, every release back to 0.1.</p></div>
+        <div><span class="wsl"><b>9</b>new in</span><h2 id="h-new">New in 1.8. <i>Measured fairly.</i></h2></div>
+        <div><p class="lead"><span class="rmeta"><b>1.8.0</b> · 2026-12-04 ·</span> What each release added that you would notice is on the <a href="changelog.html">changelog</a>, every release back to 0.1.</p></div>
       </div>
       <ul class="hls">
-        <li><h3>A known desk</h3><p>A JSON file lists the windows and their workspaces; <code>scene</code> opens each and returns when every one is in place. For testing an overview or a window switcher.</p><pre><span class="p">$</span> omabox up --scene desk.json</pre></li>
-        <li><h3>How the screen ran</h3><p>The time of each frame around an action: the median, the worst cases, how many came late. A number to choose an animation by.</p><pre><span class="p">$</span> omabox frames 3s</pre></li>
-        <li><h3>A video that counts</h3><p><code>record --frames-log</code> says which frame each frame of the video holds, repeated or skipped: a lag read from it is a count.</p><pre>96 new, 0 repeated, 5 skipped</pre></li>
-        <li><h3>One layer of several</h3><p>A frame drawn as a layer per screen edge: <code>--layer NAME:top</code> picks one, with no address that changes at each restart.</p><pre><span class="p">$</span> omabox tree --layer bar:top</pre></li>
+        <li><h3>Who else was drawing</h3><p><code>gpu</code> and <code>frames</code> end with the other boxes on the same GPU, and your desktop when it drives a screen from it. A slow number with a reason beside it.</p><pre><span class="p">$</span> omabox frames 3s</pre></li>
+        <li><h3>The action, marked</h3><p><code>frames -- ACTION</code> says when the action ran and splits the late frames into during it and after it. A steady 30 Hz is said as 30 Hz, not as all late.</p><pre>steady at 30 Hz</pre></li>
+        <li><h3>A hang, said</h3><p>While Hyprland shows its not-responding dialog for an app, <code>wait</code> isn't fooled by a still screen, and <code>shot</code> and <code>look</code> say so.</p><pre><span class="p">$</span> omabox wait still</pre></li>
+        <li><h3>A scene that lands</h3><p>A scene file names the workspace on screen and the window focused at the end, so a test starts where it means to.</p><pre>"show": 2, "focus": "editor"</pre></li>
       </ul>
-      <p class="usemore"><a class="more" href="changelog.html">1.5: looks in one call · 1.4: your own desktop in a box · every release →</a></p>
+      <p class="usemore"><a class="more" href="changelog.html">1.6: a desk in one command · 1.5: looks in one call · every release →</a></p>
     </section>
 
     <a class="strip" href="https://github.com/diogochaves/omabox/issues/new"><b>Tell us your setup</b><span>A shell, a distro or a job a box doesn't do yet: open an issue →</span></a>
 
   <footer>
     <div class="fl"><a href="uses.html">Use cases</a><a href="how-it-works.html">How it works</a><a href="desktops.html">Desktops</a><a href="develop.html">Develop</a><a href="commands.html">Commands</a><a href="safety.html">Safety</a><a href="changelog.html">Changelog</a><a href="install.html">Install</a><a href="https://github.com/diogochaves/omabox">GitHub</a><a href="https://github.com/diogochaves/omabox/blob/main/LICENSE">MIT license</a></div>
-    <p>omabox <a href="changelog.html"><span class="ver">1.6.1</span></a>, MIT license, all of it. An independent community project, not affiliated with or endorsed by Omarchy or Hyprland. Every screenshot here was taken by omabox, in a box.</p>
+    <p>omabox <a href="changelog.html"><span class="ver">1.8.0</span></a>, MIT license, all of it. An independent community project, not affiliated with or endorsed by Omarchy or Hyprland. Every screenshot here was taken by omabox, in a box.</p>
   </footer>
   </div>
 </main>
