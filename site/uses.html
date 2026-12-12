@@ -163,7 +163,10 @@
             <li><p class="who">You get</p><p>A shot per theme, a contrast report, and the files the install touched.</p></li>
           </ol>
           <p class="note">Omarchy plugins and themes need an Omarchy box. DMS, Noctalia, Caelestia, Waybar or any Quickshell
-            config runs in a plain one: <a href="desktops.html#plain">Desktops</a>.</p>
+            config runs in a plain one: <a href="desktops.html#plain">Desktops</a>. A shell you don't have installed
+            can come in with it, laid over the box's <code>/usr</code> and never installed (Arch):
+            <code>up --desktop plain --pkg waybar --shell waybar</code>. <code>log missing</code> names what it tried to run and
+            didn't find.</p>
         </div>
         <div>
           <div class="pic" aria-hidden="true"><div class="bars"><div style="background:#1a1b26;color:#7aa2f7"><i style="background:#9ece6a"></i>tokyo-night<em style="color:#9ece6a">ok</em></div><div style="background:#1e1e2e;color:#cba6f7"><i style="background:#f38ba8"></i>catppuccin<em style="color:#9ece6a">ok</em></div><div style="background:#1e1e2e;color:#3b3b52"><i style="background:#3b3b52"></i>my-theme<em style="color:var(--warn)">1.2:1</em></div></div><span class="lbl w" style="left:14px;bottom:12px">foreground on background: 1.2:1, under 4.5:1</span></div>
@@ -245,7 +248,7 @@
 <span class="p">$</span> omabox shot --window app -o app@2x.png</pre></div></div>
         <div class="card"><div class="in"><h3>A clean setup, not yours</h3>
           <p>Omarchy's stock bar on a stock theme, the clock frozen at "Friday 12:00", user <code>user</code> on host
-            <code>omabox</code>, no pointer, no network. Your git name and email still show in a <code>git log</code>.</p>
+            <code>omabox</code>, no pointer, no network, and a <code>git log</code> by <code>user@omabox</code>: nothing of yours names you.</p>
           <pre class="code"><span class="p">$</span> omabox up --clean --theme tokyo-night --keep wallpaper</pre></div></div>
         <div class="card"><div class="in"><h3>Monitors you don't own</h3>
           <p>Portrait, ultrawide, mixed scales, each with its own bar. Virtual, so no real HDR, VRR or suspend.</p>

@@ -374,7 +374,7 @@
 <main id="top">
   <div class="wrap">
     <div class="hero">
-      <div class="hero-h"><a class="pill" href="#new"><b>1.8</b>New: frames and gpu say who else shared the GPU →</a>
+      <div class="hero-h"><a class="pill" href="#new"><b>1.14</b>New: try a shell or an AUR package in a box, never installed →</a>
         <h1>Let your agents see what they build. <i>Your desktop stays yours.</i></h1></div>
       <div class="hero-b">
         <div><p class="lead">omabox gives each coding agent an invisible Hyprland desktop of its own, where it opens, clicks and screenshots its work: one per agent, gone when the agent is.</p>
@@ -506,7 +506,7 @@ window: app "Preferences" 640x480 (floating)</span>
         </div>
       </div>
       <div class="cols">
-        <div><h3>Text, when text will do</h3><p><code>tree</code> reads the app's controls as text, about 17 tokens where a shot costs about 1.5k, so the loop <b>doesn't eat the context</b>.</p></div>
+        <div><h3>Text, when text will do</h3><p><code>tree</code> reads the app's controls as text, about 60 tokens where a whole-screen shot costs about 1.2k, so the loop <b>doesn't eat the context</b>.</p></div>
         <div><h3>The same check, every build</h3><p><code>check</code> keeps what three runs agree on as the baseline, then <b>names the button that moved</b>, and by how many pixels.</p></div>
         <div><h3>It knows when to stop waiting</h3><p>It waits until a window has settled, never sleeps, and a crash says it crashed, so an agent <b>never waits on a window that won't come</b>.</p></div>
       </div>
@@ -624,23 +624,23 @@ window: app "Preferences" 640x480 (floating)</span>
 
     <section id="new" aria-labelledby="h-new">
       <div class="head split">
-        <div><span class="wsl"><b>9</b>new in</span><h2 id="h-new">New in 1.8. <i>Measured fairly.</i></h2></div>
-        <div><p class="lead"><span class="rmeta"><b>1.8.0</b> · 2026-12-04 ·</span> What each release added that you would notice is on the <a href="changelog.html">changelog</a>, every release back to 0.1.</p></div>
+        <div><span class="wsl"><b>9</b>new in</span><h2 id="h-new">New in 1.14. <i>Try it, never install it.</i></h2></div>
+        <div><p class="lead"><span class="rmeta"><b>1.14.0</b> · 2026-12-09 ·</span> What each release added that you would notice is on the <a href="changelog.html">changelog</a>, every release back to 0.1.</p></div>
       </div>
       <ul class="hls">
-        <li><h3>Who else was drawing</h3><p><code>gpu</code> and <code>frames</code> end with the other boxes on the same GPU, and your desktop when it drives a screen from it. A slow number with a reason beside it.</p><pre><span class="p">$</span> omabox frames 3s</pre></li>
-        <li><h3>The action, marked</h3><p><code>frames -- ACTION</code> says when the action ran and splits the late frames into during it and after it. A steady 30 Hz is said as 30 Hz, not as all late.</p><pre>steady at 30 Hz</pre></li>
-        <li><h3>A hang, said</h3><p>While Hyprland shows its not-responding dialog for an app, <code>wait</code> isn't fooled by a still screen, and <code>shot</code> and <code>look</code> say so.</p><pre><span class="p">$</span> omabox wait still</pre></li>
-        <li><h3>A scene that lands</h3><p>A scene file names the workspace on screen and the window focused at the end, so a test starts where it means to.</p><pre>"show": 2, "focus": "editor"</pre></li>
+        <li><h3>Packages over the box</h3><p><code>up --pkg</code> lays Arch's packages over a box's <code>/usr</code>, signatures checked, scriptlets never run. Try a shell you don't have; nothing is installed on your machine.</p><pre><span class="p">$</span> omabox up --pkg waybar</pre></li>
+        <li><h3>The AUR, in a box</h3><p><code>aur build</code> shows the recipe and builds nothing until you've read it. Then makepkg runs in a box with no network, never on your host.</p><pre><span class="p">$</span> omabox aur build pfetch</pre></li>
+        <li><h3>As if installed</h3><p>The caches pacman's hooks would build are built for the box, so a package's icon shows in a launcher and its schemas are found.</p><pre>the desktop files' MIME cache</pre></li>
+        <li><h3>Your shell, checked</h3><p>A shell omabox knows (Noctalia, Caelestia, Waybar, Dux) gets in a plain box what a desk box gives it: lock and idle off, and the version it was checked on.</p><pre>checked on 0.16.0</pre></li>
       </ul>
-      <p class="usemore"><a class="more" href="changelog.html">1.6: a desk in one command · 1.5: looks in one call · every release →</a></p>
+      <p class="usemore"><a class="more" href="changelog.html">1.13: your shell, checked · 1.10: HOME in RAM · every release →</a></p>
     </section>
 
     <a class="strip" href="https://github.com/diogochaves/omabox/issues/new"><b>Tell us your setup</b><span>A shell, a distro or a job a box doesn't do yet: open an issue →</span></a>
 
   <footer>
     <div class="fl"><a href="uses.html">Use cases</a><a href="how-it-works.html">How it works</a><a href="desktops.html">Desktops</a><a href="develop.html">Develop</a><a href="commands.html">Commands</a><a href="safety.html">Safety</a><a href="changelog.html">Changelog</a><a href="install.html">Install</a><a href="https://github.com/diogochaves/omabox">GitHub</a><a href="https://github.com/diogochaves/omabox/blob/main/LICENSE">MIT license</a></div>
-    <p>omabox <a href="changelog.html"><span class="ver">1.8.0</span></a>, MIT license, all of it. An independent community project, not affiliated with or endorsed by Omarchy or Hyprland. Every screenshot here was taken by omabox, in a box.</p>
+    <p>omabox <a href="changelog.html"><span class="ver">1.14.0</span></a>, MIT license, all of it. An independent community project, not affiliated with or endorsed by Omarchy or Hyprland. Every screenshot here was taken by omabox, in a box.</p>
   </footer>
   </div>
 </main>

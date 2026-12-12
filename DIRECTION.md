@@ -439,6 +439,17 @@ aijail.io's plain narrative and compare page as a reference.
   not-responding dialog said by `wait`/`shot`/`look`, and `scene`'s `show`/`focus`. 1.7.0 is fixes for
   Omarchy 4.6 and gets no tab. New contributor: OmarGonD (omabox#503). `up --scene -` with an empty
   scene and `gpu`'s shared line checked against 1.8.0 in a box.
+- **For 1.14.0** (reviewed 2026-12-11, with 1.9.0 to 1.13.0; nothing measured again): "New in 1.14" on the home
+  page (`up --pkg`, the caches pacman's hooks build, `aur build`, a known shell in a plain box); /changelog gained
+  tabs for 1.14, 1.13 (Noctalia v5, Caelestia, Waybar and Dux 2.x checked in a desk box; a stock box names nobody),
+  1.10 (`--home-ram`, `log missing`) and 1.9 (subagents told apart). 1.10.1, 1.11 and 1.12 are fixes and get none.
+  `tree`'s figure follows the README's one measurement, about 60 tokens against about 1.2k for a whole screen at
+  `--fit 1280` (it was 17 against 1.5k). Hyprland 0.57.2 is the version tested (/install). /safety's refused list
+  follows 1.10.1's (every browser channel, editors, Telegram, KDE's wallet, shell histories, stores moved by an
+  env var), the seeded look is checked for keys, and the guard refuses `notify-send`. A clean or stock box is
+  `user@omabox` in git too (/uses). `up --desktop plain --net isolated --pkg waybar --shell waybar` run against
+  1.14.0 in a box: Waybar drew, 11 packages the host lacks laid in, the line the changelog tab quotes is its own.
+  Omarchy's `test/shell` fails 3 of 300 files in a box since 1.9.0 (root-owned folders); still no page says it passes.
 
 ## Open
 

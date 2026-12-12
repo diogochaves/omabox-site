@@ -111,10 +111,13 @@
             your HOME.</p>
           <p>Refused whatever you pass: HOME itself, the secret stores (<code>~/.ssh</code>, <code>~/.gnupg</code>, keyrings,
             <code>~/.aws</code>, <code>~/.kube</code>, <code>~/.docker</code>, <code>~/.git-credentials</code>…), the coding
-            agents' own config (<code>~/.claude</code>, <code>~/.codex</code>…), browser profiles, and anything of
+            agents' own config (<code>~/.claude</code>, <code>~/.codex</code>…), browser profiles of every channel, editors'
+            and other apps' stores (VS Code, Cursor, Telegram, KDE's wallet…), shell histories, any store moved by an
+            environment variable (<code>GNUPGHOME</code>, <code>KUBECONFIG</code>…), and anything of
             <code>~/.config/omarchy</code> but its plugins and themes.</p></div></div>
         <div class="card"><div class="in"><h3>Its HOME</h3>
-          <p>Fake: seeded with your theme and shell settings and nothing secret (no API keys, keyrings or tokens).
+          <p>Fake: seeded with your theme and shell settings and nothing secret (no API keys, keyrings or tokens): each file of the look is checked for
+            what looks like a key, and one that does stays out, said.
             <code>omabox down</code> deletes it, with whatever a plugin or app changed there.</p>
           <p>A link in it that leads into your HOME, to a file you can write, into your runtime dir or through
             <code>/proc</code> is removed, in a restored save or seed too, and omabox never reads a box's files through a
@@ -157,7 +160,7 @@
       <p class="lead">The skill is advice: an agent that doesn't think of <code>./build/tests/tst_x</code> as GUI work still
         opens its windows on your desktop, because its shell holds your real display. The guard (opt-in; Claude Code and Codex,
         or any agent through <code>guard exec</code>) gives agents' shells a display that doesn't exist, so that fails
-        instead.</p>
+        instead. A <code>notify-send</code> from a test is refused the same way.</p>
       <pre class="code"><span class="p">$ </span>omabox guard on              <span class="o"># every installed agent (or: on claude | on codex)</span>
 <span class="p">$ </span>omabox guard off             <span class="o"># each file back as it was</span>
 <span class="p">$ </span>omabox host -- CMD           <span class="o"># from a guarded shell: one command on your desktop, when you asked</span>

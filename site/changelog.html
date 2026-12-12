@@ -55,11 +55,15 @@
     </div>
 
     <section class="grp" id="new" data-rail="new in" aria-labelledby="h-new" style="padding-top:56px">
-      <h2 id="h-new">New in <span id="newv">1.8</span>.</h2>
+      <h2 id="h-new">New in <span id="newv">1.14</span>.</h2>
       <div class="ws news">
         <div class="rels" role="tablist" aria-label="Releases">
           <span class="era" aria-hidden="true">1.x</span>
-          <button type="button" role="tab" id="nt-18" aria-controls="new-1.8" aria-selected="true" data-v="1.8"><b>1.8</b><span>measured fairly</span></button>
+          <button type="button" role="tab" id="nt-114" aria-controls="new-1.14" aria-selected="true" data-v="1.14"><b>1.14</b><span>try it, never install it</span></button>
+          <button type="button" role="tab" id="nt-113" aria-controls="new-1.13" aria-selected="false" tabindex="-1" data-v="1.13"><b>1.13</b><span>your shell, checked</span></button>
+          <button type="button" role="tab" id="nt-110" aria-controls="new-1.10" aria-selected="false" tabindex="-1" data-v="1.10"><b>1.10</b><span>HOME in RAM</span></button>
+          <button type="button" role="tab" id="nt-19" aria-controls="new-1.9" aria-selected="false" tabindex="-1" data-v="1.9"><b>1.9</b><span>subagents apart</span></button>
+          <button type="button" role="tab" id="nt-18" aria-controls="new-1.8" aria-selected="false" tabindex="-1" data-v="1.8"><b>1.8</b><span>measured fairly</span></button>
           <button type="button" role="tab" id="nt-16" aria-controls="new-1.6" aria-selected="false" tabindex="-1" data-v="1.6"><b>1.6</b><span>a desk in one command</span></button>
           <button type="button" role="tab" id="nt-15" aria-controls="new-1.5" aria-selected="false" tabindex="-1" data-v="1.5"><b>1.5</b><span>looks in one call</span></button>
           <button type="button" role="tab" id="nt-14" aria-controls="new-1.4" aria-selected="false" tabindex="-1" data-v="1.4"><b>1.4</b><span>your desktop in a box</span></button>
@@ -81,6 +85,39 @@
           <button type="button" role="tab" id="nt-010" aria-controls="new-0.1.0" aria-selected="false" tabindex="-1" data-v="0.1.0"><b>0.1.0</b><span>the first</span></button>
         </div>
         <div>
+          <div class="rel" id="new-1.14" role="tabpanel" aria-labelledby="nt-114" tabindex="0">
+            <p class="rmeta"><b>1.14.0</b> · 2026-12-09 · try it, never install it · <a href="#v1.14.0">changelog →</a></p>
+            <ul class="hls">
+              <li><h3>Packages over the box's /usr</h3><p><code>up --pkg</code> lays Arch's packages over a box's <code>/usr</code>, each signature checked against pacman's keyring first, install scriptlets never run. Try a shell you don't have, or test an app against a library your system lacks. Nothing is installed on your machine.</p><pre><span class="p">$ </span>omabox up --desktop plain --net isolated --pkg waybar --shell waybar
+packages over the box's /usr: waybar 0.16.0-3, with 11 the host lacks (...); every signature good in pacman's keyring, nothing installed</pre></li>
+              <li><h3>As if pacman had installed them</h3><p>The caches pacman's hooks would build (icons, GSettings schemas, GTK and GIO modules, desktop files, MIME types) are built for the box, in a throwaway sandbox, so a package's icon shows in a launcher and its schemas are found.</p></li>
+              <li><h3>An AUR package, built in a box</h3><p><code>aur build</code> shows the recipe's commit, sources and needs, and builds nothing until you have read it and pass that commit. Then makepkg runs in a plain box with no network; no line of the recipe runs on your machine.</p><pre><span class="p">$ </span>omabox aur build pfetch
+<span class="p">$ </span>omabox up --pkg aur/pfetch</pre></li>
+              <li><h3>A known shell, handled anywhere</h3><p>A shell omabox has a profile for, started with <code>--shell</code> in a plain box, gets what a desk box gives it: its lock and idle off, its first-run folder, and the version its profile was checked on.</p></li>
+            </ul>
+          </div>
+          <div class="rel" id="new-1.13" role="tabpanel" aria-labelledby="nt-113" tabindex="0">
+            <p class="rmeta"><b>1.13.0</b> · 2026-12-08 · your shell, checked · <a href="#v1.13.0">changelog →</a></p>
+            <ul class="hls">
+              <li><h3>Four shells, checked</h3><p>Noctalia v5, Caelestia, Waybar and Dux Shell 2.x come up in a desk box as their users have them: config, state and wallpaper copied, lock and idle off in the box's copy.</p><pre><span class="p">$ </span>omabox up --desktop desk</pre></li>
+              <li><h3>Checked on what</h3><p><code>up</code> says the version each shell's profile was checked on, or <code>unverified</code>, so a shell that changed under its name is noticed.</p><pre>its shell: waybar (waybar profile, checked on 0.16.0, from your config)</pre></li>
+              <li><h3>A stock box names nobody</h3><p><code>up --stock</code>, the box for a showcase or a shot for someone else, is <code>user</code> on <code>omabox</code>: no login name, hostname or git identity of yours.</p></li>
+            </ul>
+          </div>
+          <div class="rel" id="new-1.10" role="tabpanel" aria-labelledby="nt-110" tabindex="0">
+            <p class="rmeta"><b>1.10.0</b> · 2026-12-04 · HOME in RAM · <a href="#v1.10.0">changelog →</a></p>
+            <ul class="hls">
+              <li><h3>A HOME in RAM</h3><p>For a run that writes hundreds of MB it needn't keep: the box's HOME is a tmpfs capped at the size you give, so it wears no drive. A write past it gets "no space left" in the box, never more of your memory; <code>down</code> frees it.</p><pre><span class="p">$ </span>omabox up --home-ram 2G</pre></li>
+              <li><h3>What it tried to run</h3><p><code>log missing</code> lists the programs something in a box tried to run that aren't installed, counted, with who tried. For a shell or plugin whose README misses a dependency.</p><pre>12x  xmllint  (qs, pid 41: sh -c xmllint ...)</pre></li>
+            </ul>
+          </div>
+          <div class="rel" id="new-1.9" role="tabpanel" aria-labelledby="nt-19" tabindex="0">
+            <p class="rmeta"><b>1.9.0</b> · 2026-12-04 · subagents apart · <a href="#v1.9.0">changelog →</a></p>
+            <ul class="hls">
+              <li><h3>Whose box is whose</h3><p>The guard marks each omabox command with the Claude Code agent that runs it, so subagents of one session are told apart: <code>ls</code> names a box's agent, and no subagent is pointed at a sibling's box as its own. Run <code>omabox guard on</code> once after upgrading.</p><pre><span class="p">$ </span>omabox guard on</pre></li>
+              <li><h3>A recording, measured fairly</h3><p><code>record</code> ends with what else shared the GPU over the take, as <code>frames</code> does, and <code>gpu</code> on NVIDIA gives the other boxes a figure.</p></li>
+            </ul>
+          </div>
           <div class="rel" id="new-1.8" role="tabpanel" aria-labelledby="nt-18" tabindex="0">
             <p class="rmeta"><b>1.8.0</b> · 2026-12-04 · measured fairly · <a href="#v1.8.0">changelog →</a></p>
             <ul class="hls">
@@ -252,7 +289,7 @@
 
     <section class="grp" id="log" data-rail="every change" aria-labelledby="h-log">
       <h2 id="h-log">Every change, <i>release by release.</i></h2>
-      <p class="lead">omabox's <a href="<!-- changelog-url -->">CHANGELOG.md</a> at omabox <span class="ver">1.8.0</span>, the latest
+      <p class="lead">omabox's <a href="<!-- changelog-url -->">CHANGELOG.md</a> at omabox <span class="ver">1.14.0</span>, the latest
         release when this site was built. Update with <code>git pull &amp;&amp; ./install.sh</code>.</p>
       <div class="log" style="margin-top:12px">
         <!-- changelog -->

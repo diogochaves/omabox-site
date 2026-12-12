@@ -296,7 +296,8 @@
         <div class="card"><div class="in"><p class="who f">--shell CMD</p><h3>Your shell as its bar</h3>
           <p><code>--shell</code> runs the shell you name in the box: <code>dms run</code>, <code>qs -p DIR</code>,
             <code>caelestia shell -d</code>. <code>up</code> waits until it draws, <code>log shell</code> is its output,
-            <code>restart-shell</code> starts it again, and a crash is said as the shell's.</p>
+            <code>restart-shell</code> starts it again, and a crash is said as the shell's. A shell omabox has a profile for
+            gets its lock and idle off and its first-run folder, and <code>up</code> says the version it was checked on.</p>
           <pre class="code"><span class="p">$ </span>omabox up --shell 'dms run'
 <span class="p">$ </span>omabox up --shell 'qs -p ~/my-shell' --ro-bind ~/my-shell</pre></div></div>
         <div class="card"><div class="in"><p class="who">Someone else's rice</p><h3>Try a shell without installing it</h3>
@@ -304,8 +305,12 @@
             You look at it with <code>shot</code> or <code>peek</code>; never run its install script. A box is not a security
             boundary: the shell's code can still start any process. <a href="safety.html">What a box holds, and what it
             doesn't</a>.</p>
+          <p>On Arch, a shell in the repositories comes in with the box: <code>--pkg</code> lays its packages over the box's
+            <code>/usr</code>, signatures checked, scriptlets never run, nothing installed. One from the AUR is built in a box
+            by <code>aur build</code>, once you have read its recipe.</p>
           <pre class="code"><span class="p">$ </span>omabox up --desktop plain --net isolated \
-    --shell 'qs -p /path/to/their/shell'</pre></div></div>
+    --shell 'qs -p /path/to/their/shell'
+<span class="p">$ </span>omabox up --desktop plain --net isolated --pkg waybar --shell waybar</pre></div></div>
         <div class="card"><div class="in"><p class="who f">--hyprland DIR</p><h3>Another Hyprland, whole</h3>
           <p>A build folder, an install prefix or an unpacked package runs as the box's Hyprland, its own libraries and
             <code>hyprctl</code> with it. A box can run Hyprland 0.57 on a desktop that has 0.56.</p>
