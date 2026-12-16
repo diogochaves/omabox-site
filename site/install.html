@@ -36,7 +36,7 @@
   <section class="page">
     <div class="head">
       <p class="tag">Install</p>
-      <h1>Three minutes, <i>then ask your agent.</i></h1>
+      <h1>Install omabox: <i>three minutes, then ask your agent.</i></h1>
       <p class="lead">omabox installs from its git repository, into your home. On Arch it asks for <code>sudo</code> only to
         install packages it needs that you don't have yet; on other distributions it prints the line that installs them and
         stops.</p>
@@ -132,23 +132,6 @@ ok    tun            /dev/net/tun, a connected box's network
       </ul>
     </section>
 
-    <section class="grp" id="upgrade" data-rail="from 0.x">
-      <h2>From 0.x <i>to 1.x.</i></h2>
-      <p class="lead">Take your boxes down, then <code>git pull &amp;&amp; ./install.sh</code> in one go, and restart agents running in
-        ai-jail. <a href="changelog.html#v1.0.0">The 1.0 changelog</a> lists each form that changed.</p>
-      <details class="card" style="margin-top:14px"><summary style="padding:16px 22px;cursor:pointer;font:500 13px var(--mono);color:var(--sky)">Step by step</summary><div class="in" style="padding-top:0">
-      <ol class="steps">
-        <li><div><b>Take your boxes down first.</b><pre class="code"><span class="p">$ </span>omabox down --all</pre></div></li>
-        <li><div><b>Pull and build in one go.</b> Until <code>install.sh</code> has run, <code>omabox</code> is missing, new agent
-          sessions start without the guard, and agents in ai-jail don't start.<pre class="code"><span class="p">$ </span>git pull && ./install.sh</pre></div></li>
-        <li><div><b>Restart agents running in ai-jail.</b> A jail started before the upgrade keeps its old relay.</div></li>
-        <li><div><b>Scripts on an old form are told what to write.</b> A form 0.9 warned about is refused, with a line naming what to write
-          instead.</div></li>
-        <li><div><b>Nothing to move.</b> Every path in your home stays where it was: the <code>omabox</code> link, ai-jail's maps,
-          the broker's unit, the guard's hook.</div></li>
-      </ol></div></details>
-    </section>
-
     <section class="grp" id="update">
       <h2>Update and remove</h2>
       <div class="two ur">
@@ -168,6 +151,23 @@ ok    tun            /dev/net/tun, a connected box's network
             <code>missing:</code> if there were any. The <a href="https://github.com/diogochaves/omabox#install">README</a> has
             the details.</p></div></div>
       </div>
+    </section>
+
+    <section class="grp" id="upgrade" data-rail="from 0.x">
+      <h2>From 0.x <i>to 1.x.</i></h2>
+      <p class="lead">Take your boxes down, then <code>git pull &amp;&amp; ./install.sh</code> in one go, and restart agents running in
+        ai-jail. <a href="changelog.html#v1.0.0">The 1.0 changelog</a> lists each form that changed.</p>
+      <details class="card" style="margin-top:14px"><summary style="padding:16px 22px;cursor:pointer;font:500 13px var(--mono);color:var(--sky)">Step by step</summary><div class="in" style="padding-top:0">
+      <ol class="steps">
+        <li><div><b>Take your boxes down first.</b><pre class="code"><span class="p">$ </span>omabox down --all</pre></div></li>
+        <li><div><b>Pull and build in one go.</b> Until <code>install.sh</code> has run, <code>omabox</code> is missing, new agent
+          sessions start without the guard, and agents in ai-jail don't start.<pre class="code"><span class="p">$ </span>git pull && ./install.sh</pre></div></li>
+        <li><div><b>Restart agents running in ai-jail.</b> A jail started before the upgrade keeps its old relay.</div></li>
+        <li><div><b>Scripts on an old form are told what to write.</b> A form 0.9 warned about is refused, with a line naming what to write
+          instead.</div></li>
+        <li><div><b>Nothing to move.</b> Every path in your home stays where it was: the <code>omabox</code> link, ai-jail's maps,
+          the broker's unit, the guard's hook.</div></li>
+      </ol></div></details>
     </section>
 
     <section class="grp" id="limits" data-rail="can't do">
@@ -199,6 +199,7 @@ ok    tun            /dev/net/tun, a connected box's network
     <section class="grp" id="faq">
       <h2>Questions <i>people ask first</i></h2>
       <div class="faq">
+        <details><summary>What is a box?</summary><p>A whole Hyprland desktop that runs hidden on your machine, with its own screen, pointer, keyboard and session. Your agent opens, clicks and screenshots its work in it. You never see it unless you ask, and it is gone when the agent exits.</p></details>
         <details><summary>Do I type omabox commands myself?</summary><p>You can, but you'll rarely need to. Ask your agent:
           "start a box with the app running so I can try it" gets you a window you drive, and the agent keeps changing the app
           in it while you test.</p></details>
@@ -214,9 +215,6 @@ ok    tun            /dev/net/tun, a connected box's network
         <details><summary>Will an update break my scripts?</summary><p>Exit codes and <code>--json</code> fields keep their meaning
           within 1.x, and only grow. 1.0 itself removed the forms 0.9 warned about, each refused with a line naming what to
           write. <a href="develop.html#contract">The contract →</a></p></details>
-        <details><summary>Why Rust?</summary><p>One binary, built by <code>./install.sh</code>. It leaves nothing half-done when
-          you stop it, enters a box without <code>nsenter</code>, and keeps a box's commands off your terminal. The commands are
-          the same.</p></details>
         <details><summary>Can two agents test at the same time?</summary><p>Yes. Each Claude Code or Codex session gets its own
           box, named after its repo or worktree and its session. Subagents take a box each, with <code>omabox brief</code>.</p></details>
         <details><summary>Is it a sandbox?</summary><p>No, it is not a security boundary. It keeps apps off your desktop and

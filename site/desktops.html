@@ -111,9 +111,10 @@
   <section class="page">
     <div class="head">
       <p class="tag">Desktops</p>
-      <h1>Any Hyprland. <i>Fullest on Omarchy.</i></h1>
-      <p class="lead">A box is one of three desktops. omabox picks the first one that fits your machine; you can ask for any.
-        Whichever it is, the box is invisible, its own, and gone with the agent.</p>
+      <h1>The three kinds of box, <i>and where each runs.</i></h1>
+      <p class="lead">A box is the hidden desktop an agent works in. It is one of three: Omarchy's desktop, a plain Hyprland, or a copy
+        of your own. omabox runs on any Hyprland 0.56 or later and is fullest on Omarchy. It picks the first kind that fits your
+        machine; you can ask for any.</p>
     </div>
     <div class="grid3 kinds">
       <div class="card key"><div class="in">
@@ -245,7 +246,7 @@
         <div class="card"><div class="in"><p class="who f">--quickshell</p><h3>Your Quickshell build</h3>
           <p><code>up --quickshell PATH</code> runs the box's shell on a Quickshell build of yours.</p>
           <pre class="code"><span class="p">$ </span>omabox up --quickshell ~/code/quickshell/build/src/quickshell</pre></div></div>
-        <div class="card"><div class="in"><p class="who">Binds and tests</p><h3>Omarchy's own binds work</h3>
+        <div class="card"><div class="in"><p class="who">Binds</p><h3>Omarchy's own binds work</h3>
           <p>Omarchy's binds are the box's: <kbd>SUPER</kbd> + <kbd>SHIFT</kbd> + <kbd>B</kbd> opens the browser in the box, not on
             your desktop.</p></div></div>
       </div>
@@ -280,7 +281,7 @@
   <section class="grp" id="plain" data-rail="plain">
     <p class="tag">A plain box</p>
     <h2>Hyprland, <i>nothing of Omarchy's.</i></h2>
-    <p class="lead">Since omabox 1.3, a box runs on any Hyprland. Where Omarchy isn't installed, <code>up</code> starts a plain
+    <p class="lead">A plain box runs on any Hyprland, with nothing of Omarchy's in it. Where Omarchy isn't installed, <code>up</code> starts a plain
       box by itself and says so. On Omarchy, <code>--desktop plain</code> gives you one for an app that must not depend on
       Omarchy, and <code>config desktop plain</code> makes it every box's default.</p>
     <div class="bar2">
@@ -340,7 +341,7 @@
   <section class="grp" id="desk" data-rail="your desk">
     <p class="tag">Your own desk</p>
     <h2>Your desktop, <i>in a box.</i></h2>
-    <p class="lead">Since omabox 1.4, <code>--desktop desk</code> copies your Hyprland config, your shell and your look into a
+    <p class="lead"><code>--desktop desk</code> copies your Hyprland config, your shell and your look into a
       box, at your HOME's own path, so what names your paths finds them. Your agent tries a change to your binds, dotfiles or
       shell there first, and you look at it before it reaches your session.</p>
     <div class="grid2">

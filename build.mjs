@@ -37,11 +37,11 @@ const isPerson = c => c.type === "User" && !c.login.endsWith("[bot]") && !AGENT.
 
 const PAGES = [
   { src: "omabox.html", out: "index.html", path: "/", home: true,
-    title: "omabox: let your agents see what they build, off your desktop",
-    desc: "omabox gives each coding agent an invisible Hyprland desktop of its own, where it opens, clicks and screenshots its work. Your desktop stays yours: no windows popping up, no cursor jumps, no stolen focus, no prompts.",
-    card: "Let your agents see what they build. Your desktop stays yours." },
+    title: "omabox: a desktop of its own for every coding agent",
+    desc: "omabox is a command-line tool for Linux with Hyprland. It gives each coding agent a desktop of its own that you never see, where the agent runs, clicks and screenshots what it builds. Your desktop stays untouched: no windows popping up, no cursor jumps, no stolen focus, no prompts.",
+    card: "A desktop of its own for every coding agent. Yours stays untouched." },
   { src: "uses.html", out: "uses.html", path: "/uses", name: "Use cases",
-    title: "What agents use omabox for",
+    title: "What you can use omabox for",
     desc: "Desktop apps, web apps and games, shells, plugins and themes, your own Hyprland desktop, demos and screenshots, hard bugs: what you ask, what the agent does in its box, what you get." },
   { src: "how-it-works.html", out: "how-it-works.html", path: "/how-it-works", name: "How it works",
     title: "How omabox works: a desktop of its own for every agent",
@@ -50,7 +50,7 @@ const PAGES = [
     title: "omabox desktops: Omarchy, plain Hyprland, or your own",
     desc: "A box is Omarchy's desktop, a plain Hyprland with your shell if you want one, or a copy of your own desktop. Where each runs: Omarchy, Arch, Fedora, Debian, openSUSE." },
   { src: "develop.html", out: "develop.html", path: "/develop", name: "Develop",
-    title: "Develop with omabox: script the loop, or test Hyprland itself",
+    title: "omabox for developers: script it, or test Hyprland and shells in it",
     desc: "look in one call, visual checks, an app's controls as text, what a program wrote, who did what, videos, several monitors, Hyprland builds, and the contract your scripts can keep." },
   { src: "commands.html", out: "commands.html", path: "/commands", name: "Commands",
     title: "omabox commands: every command and option",
@@ -68,7 +68,7 @@ const PAGES = [
 
 // What omabox is, in three lines, at the top of /llms.txt (the home page's words).
 const LLMS_SUMMARY = [
-  "omabox gives each coding agent an invisible Hyprland desktop of its own, where it opens, clicks and screenshots its work: one per agent, gone when the agent is.",
+  "omabox is a command-line tool for Linux with Hyprland. It gives each coding agent a desktop of its own that you never see, called a box, where the agent runs, clicks and screenshots what it builds: one per agent, gone when the agent is.",
   "Your own desktop stays yours: no windows popping up, no cursor jumps, no stolen focus, no prompts. Built for agents to drive; not a security boundary.",
   "On any Hyprland 0.56 or later (Omarchy 4.5, Arch, Fedora, Debian, openSUSE), fullest on Omarchy; AMD, Intel or NVIDIA GPUs. MIT, every line.",
 ];
@@ -458,7 +458,7 @@ ${PREVIEW ? "" : `<link rel="alternate" type="text/markdown" href="/${alternate(
 ${page.home ? `<script type="application/ld+json">${JSON.stringify({
   "@context": "https://schema.org", "@type": "SoftwareApplication", name: "omabox", url: `${SITE}/`,
   description: "A whole Hyprland desktop for every coding agent, invisible and in parallel, so your own desktop stays untouched.",
-  applicationCategory: "DeveloperApplication", operatingSystem: "Linux (Hyprland; Omarchy 4 today)", softwareVersion: version,
+  applicationCategory: "DeveloperApplication", operatingSystem: "Linux (Hyprland 0.56 or later)", softwareVersion: version,
   license: "https://opensource.org/licenses/MIT", codeRepository: `https://github.com/${REPO}`,
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
 })}</script>\n` : ""}`;

@@ -139,6 +139,13 @@
 .bx .st { font: 400 10.5px/1.35 var(--mono); color: var(--muted); min-height: 2.7em; overflow-wrap: anywhere; transition: color .3s; }
 .bx .st.ok { color: var(--box); }
 .bx .st.warn { color: var(--amber); }
+/* a mock window in a box (lost in the 1.5 rewrite, back from looks/h-tokyo.html) */
+.win { position: absolute; border-radius: 6px; border: 1px solid var(--line-2); background: #17171c; overflow: hidden; transition: opacity .35s, transform .35s; }
+.win.hid { opacity: 0; transform: translateY(8px) scale(.97); }
+.win .wt { font: 400 9px/1 var(--mono); color: var(--muted); padding: 5px 7px; border-bottom: 1px solid var(--line); white-space: nowrap; overflow: hidden; }
+.win .wb { padding: 8px; display: grid; gap: 6px; align-content: start; }
+.win .wb i { display: block; height: 6px; border-radius: 3px; background: rgb(255 255 255 / .09); }
+.cols.steps { margin-bottom: 28px; }
 .ring { position: absolute; width: 24px; height: 24px; margin: -12px 0 0 -12px; border: 2px solid var(--box); border-radius: 50%; opacity: 0; pointer-events: none; }
 .ring.go { animation: ring .6s ease-out; }
 @keyframes ring { 0% { opacity: 1; transform: scale(.3); } 100% { opacity: 0; transform: scale(1.5); } }
@@ -369,16 +376,16 @@
   </div>
 </header>
 
-<nav class="rail" aria-label="Sections, as workspaces"><a href="#top" class="on"><b>1</b><span>desk</span></a><a href="#parallel"><b>2</b><span>difference</span></a><a href="#for"><b>3</b><span>for</span></a><a href="#loop"><b>4</b><span>loop</span></a><a href="#ask"><b>5</b><span>ask</span></a><a href="#safe"><b>6</b><span>safety</span></a><a href="#open"><b>7</b><span>mit</span></a><a href="#install"><b>8</b><span>install</span></a><a href="#new"><b>9</b><span>new in</span></a></nav>
+<nav class="rail" aria-label="Sections, as workspaces"><a href="#top" class="on"><b>1</b><span>desk</span></a><a href="#for"><b>2</b><span>uses</span></a><a href="#ask"><b>3</b><span>how</span></a><a href="#loop"><b>4</b><span>loop</span></a><a href="#parallel"><b>5</b><span>difference</span></a><a href="#safe"><b>6</b><span>safety</span></a><a href="#open"><b>7</b><span>mit</span></a><a href="#install"><b>8</b><span>install</span></a><a href="#new"><b>9</b><span>new in</span></a></nav>
 
 <main id="top">
   <div class="wrap">
     <div class="hero">
       <div class="hero-h"><a class="pill" href="#new"><b>1.14</b>New: try a shell or an AUR package in a box, never installed →</a>
-        <h1>Let your agents see what they build. <i>Your desktop stays yours.</i></h1></div>
+        <h1>A desktop of its own for every coding agent. <i>Yours stays untouched.</i></h1></div>
       <div class="hero-b">
-        <div><p class="lead">omabox gives each coding agent an invisible Hyprland desktop of its own, where it opens, clicks and screenshots its work: one per agent, gone when the agent is.</p>
-          <div class="ctas"><a class="btn solid" href="#parallel">See the difference</a><a class="btn" href="how-it-works.html">How it works</a></div>
+        <div><p class="lead">omabox is a command-line tool for Linux with Hyprland. It gives each coding agent a whole desktop that you never see, called a <b>box</b>, where the agent runs, clicks and screenshots what it is building. The agent checks its own work, and nothing appears on your screen.</p>
+          <div class="ctas"><a class="btn solid" href="#for">What it's used for</a><a class="btn" href="#ask">How it works</a></div>
           <p class="req">Any Hyprland 0.56+ · <a href="desktops.html">fullest on Omarchy</a> · AMD, Intel or NVIDIA · MIT</p></div>
         <ul class="topics">
           <li><span class="tic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 8.5h18M9.5 12l5 5M14.5 12l-5 5"/></svg></span><span><b>No windows</b> popping up, no cursor jumps</span></li>
@@ -405,10 +412,99 @@
     </div>
     <div class="agents"><span class="lbl">Works with</span><div><span>Claude Code</span><span>Codex</span><span>OpenCode</span><span>pi</span><span>Hermes</span></div></div>
 
+    <section id="for" aria-labelledby="h-for">
+      <div class="head split">
+        <div><span class="wsl"><b>2</b>uses</span><h2 id="h-for">What you can use it for: <i>anything your agent builds that has a screen.</i></h2></div>
+        <div><p class="lead">An agent that can see what it built gets the interface right. One that can't says "done" when the code compiled. These are the four kinds of work agents use a box for most, each with something you might ask.</p></div>
+      </div>
+      <div class="cards fors">
+        <a class="gcard" href="uses.html#apps"><div><h3>A desktop app</h3><p>GTK, Qt, Tauri, Electron, a TUI. Your agent launches the build, clicks through the change, and runs the tests that need a session: tray, notifications, keyring.</p><p class="q">“Add a dark-mode toggle and show me it works.”</p><span class="go">Desktop apps →</span></div></a>
+        <a class="gcard" href="uses.html#web"><div><h3>A web app or a game</h3><p>It opens the page in a real Chromium in the box, with real frames, and reads the page's errors. No browser window lands on your screen.</p><p class="q">“The canvas flickers when I resize. Find out why.”</p><span class="go">Web apps and games →</span></div></a>
+        <a class="gcard" href="uses.html#shells"><div><h3>A shell, a plugin, a theme</h3><p>A Quickshell or Waybar config, an Omarchy bar plugin, a theme. It loads it in a bar that isn't yours and checks the panel and the contrast first.</p><p class="q">“Check my theme. Is every label readable?”</p><span class="go">Shells, plugins, themes →</span></div></a>
+        <a class="gcard" href="uses.html#desk"><div><h3>Your own desktop</h3><p>Your Hyprland config and your shell, copied into a box. The agent tries a keybind, a layout, a rice change there and shows you, while you keep working in yours.</p><p class="q">“Try the new bar layout on my setup first.”</p><span class="go">Your own desktop →</span></div></a>
+      </div>
+      <p class="usemore">Also: tests that need a tray, notifications or a keyring, demo videos and screenshots, monitors you don't own, several agents at once. <a class="more" href="uses.html">Every use case →</a></p>
+    </section>
+
+    <section id="ask" aria-labelledby="h-ask">
+      <div class="head split">
+        <div><span class="wsl"><b>3</b>how it works</span><h2 id="h-ask">How it works: <i>install it once, then ask your agent.</i></h2></div>
+        <div><p class="lead">You don't drive a box; your agent does. omabox adds one command, <code>omabox</code>, and a skill that tells your agent when and how to use it.</p></div>
+      </div>
+      <div class="cols steps">
+        <div><h3>1. Install it once</h3><p>One command, about three minutes. It builds omabox and gives the skill to Claude Code, Codex, OpenCode, pi and Hermes. <b>Your projects don't change.</b></p></div>
+        <div><h3>2. Ask as you always do</h3><p>When a task needs a screen (an app to run, a page to open, a screenshot), the agent <b>starts a box by itself</b>, in a few seconds.</p></div>
+        <div><h3>3. It checks, then shows you</h3><p>It runs what it built in the box, looks, fixes and looks again. You get the result. <b>The box is gone when the agent exits.</b></p></div>
+      </div>
+      <div class="ws">
+        <div class="tabs" role="tablist" aria-label="Three things to ask">
+          <button role="tab" id="t0" aria-selected="true" aria-controls="pane">“Check the new settings dialog and show me.”</button>
+          <button role="tab" id="t1" aria-selected="false" aria-controls="pane" tabindex="-1">“Start a box with the app and the dev server running. I want to try it.”</button>
+          <button role="tab" id="t2" aria-selected="false" aria-controls="pane" tabindex="-1">“Try all three branches.”</button>
+        </div>
+        <div id="pane" role="tabpanel" aria-labelledby="t0">
+          <div class="tabpane" id="pane-term">
+            <div class="term" id="term" aria-live="off"></div>
+            <div class="peek"><div class="desk box" id="screen"><div class="dbar"><span class="wsn"><i class="on">1</i> <i>2</i> <i>3</i></span><span id="sname">box · app-5cc72cdc</span><span>22:18</span></div>
+              <div class="win appw hid" id="appw"><div class="wt">app</div><div class="in"><div class="sb"></div><div class="bd"><i style="width:70%"></i><i></i><i style="width:55%"></i><i style="width:80%"></i></div></div></div>
+              <div class="win termw hid" id="termw"><div class="wt">npm run dev</div><div class="wb">ready in 412 ms<br>➜ localhost:5173</div></div>
+              <div class="dlg" id="dlg">Settings<br>☑ <b>Dark mode</b><br>☐ Compact rows</div>
+              <span class="ring" id="clk"></span><div class="flash" id="flash"></div><span class="wslabel" id="wsl"></span></div>
+              <p class="cap2" id="pcap">What the box shows, as omabox peek would. You never see it unless you ask.</p></div>
+          </div>
+          <div class="tabpane" id="pane-lanes" hidden>
+            <div class="lanes"><div id="lanes" style="display:grid;gap:10px"></div><button class="btn addlane" id="addlane" type="button">+ Start another agent</button></div>
+            <pre class="ls" id="ls"></pre>
+          </div>
+        </div>
+      </div>
+      <p class="straight">To see a box yourself, ask for one you can drive, or peek at any box live; the agent never notices. Every command is yours to type too, but omabox is built for an agent to drive: one call per step, answers in text. <a class="more" href="how-it-works.html">How it works, in full →</a></p>
+    </section>
+
+    <section id="loop" aria-labelledby="h-loop">
+      <div class="head split">
+        <div><span class="wsl"><b>4</b>the loop</span><h2 id="h-loop">How an agent checks its work: <i>look, fix, look again.</i></h2></div>
+        <div><p class="lead">One command opens the app in a box, takes a screenshot of it, and collects the errors it logged. The agent reads that, fixes, and looks again. <b>You get the last shot, not the first bug.</b></p></div>
+      </div>
+      <div class="ws" data-anim>
+        <div class="ws-bar"><span class="dots"><i></i><i></i><i></i></span><span class="t">claude · ~/code/app</span><button class="btn sm" type="button" id="loop-again">Play again</button></div>
+        <div class="loopws">
+<pre class="term" id="lterm"><span class="p">$</span> omabox look app -- ./build/app
+<span class="o">screenshot: /tmp/omabox-look-5cc72-221804.png
+window: app "Preferences" 640x480 (floating)</span>
+<span class="w">problems:
+  qrc:/Settings.qml:8: TypeError: Cannot read property 'checked' of null</span>
+<span class="o">exit 1</span>
+<span class="y">claude › The label runs under the switch, and Settings.qml:8 reads a row
+         that isn't there. Fixing both.</span>
+<span class="p">$</span> omabox look app -- ./build/app
+<span class="o">screenshot: /tmp/omabox-look-5cc72-221839.png
+window: app "Preferences" 640x480 (floating)</span>
+<span class="k">problems: none</span>
+<span class="o">exit 0</span>
+<span class="y">claude › Done: dark mode works, and here is the dialog.</span></pre>
+          <div class="lshot" aria-hidden="true">
+            <div class="desk box"><div class="dbar"><span class="wsn"><i class="on">1</i></span><span id="lname">box · look-5cc72</span><span>22:18</span></div>
+              <div class="pref" id="pref"><div class="wt">app · Preferences</div>
+                <div class="row r1"><span class="lb">Dark mode for every window</span><i class="tg on"></i></div>
+                <div class="row"><span class="lb">Compact rows</span><i class="tg"></i></div>
+                <span class="oops"></span></div></div>
+            <p class="cap2" id="lcap">The shot the agent reads. You never see it unless you ask.</p>
+          </div>
+        </div>
+      </div>
+      <div class="cols">
+        <div><h3>It reads the screen as text</h3><p><code>tree</code> reads the app's controls as text, about 60 tokens where a whole-screen shot costs about 1.2k, so the loop <b>doesn't eat the context</b>.</p></div>
+        <div><h3>It runs the same check on every build</h3><p><code>check</code> keeps what three runs agree on as the baseline, then <b>names the button that moved</b>, and by how many pixels.</p></div>
+        <div><h3>It waits for the window, not a timer</h3><p>It waits until a window has settled, never sleeps, and a crash says it crashed, so an agent <b>never waits on a window that won't come</b>.</p></div>
+      </div>
+      <p class="usemore"><a class="more" href="develop.html">Every check, for developers →</a></p>
+    </section>
+
     <section id="parallel" aria-labelledby="h-par">
       <div class="head split">
-        <div><span class="wsl"><b>2</b>the difference</span><h2 id="h-par">Without omabox, an agent checking its work <i>checks it on your desktop.</i></h2></div>
-        <div><p class="lead">Its app opens on top of your editor and takes your next keystrokes. The cursor jumps, the workspace switches, a password prompt waits for you. With omabox each agent takes a box of its own: four agents, four apps, four test runs, <b>all at once</b>, on screens nobody sees, while you keep typing.</p></div>
+        <div><span class="wsl"><b>5</b>the difference</span><h2 id="h-par">What it keeps off your desktop: <i>everything the agent opens.</i></h2></div>
+        <div><p class="lead">Without omabox, an agent checking its work checks it on your desktop. Its app opens on top of your editor and takes your next keystrokes. The cursor jumps, the workspace switches, a password prompt waits for you. With omabox each agent takes a box of its own: four agents, four apps, four test runs, <b>all at once</b>, on screens nobody sees, while you keep typing.</p></div>
       </div>
       <div class="ws" data-anim>
         <div class="ws-bar"><span class="dots"><i></i><i></i><i></i></span><span class="t" id="fleet-title">omabox ls · 4 boxes up</span>
@@ -453,100 +549,16 @@
         <div class="feed" id="feed" aria-live="off"></div>
       </div>
       <div class="cols">
-        <div><h3>On their own</h3><p>Agents take a box when a task needs a desktop, wait until a window has settled instead of sleeping, and put it down when they exit. <b>No prompt stops them</b>: in a box, <code>pkexec</code> just says no.</p></div>
-        <div><h3>One per agent, side by side</h3><p>Each session's box is named after its repo or worktree, up in 3 to 6 s and about 500 to 600 MB (a plain box: 1 to 3 s, under 250 MB), gone when the agent exits. <b>None sees another's windows</b>, and none sees yours.</p></div>
-        <div><h3>Handed on</h3><p>A lead agent gives each subagent a box and <code>omabox brief</code>: about 15 lines with its windows and the rules, <b>not the whole skill</b>.</p></div>
+        <div><h3>No prompt reaches you</h3><p>A password or keyring prompt can't stop the agent or interrupt you: in a box, a program that asks for your password <b>fails at once instead of asking</b>.</p></div>
+        <div><h3>One box per agent</h3><p>Each agent session gets its own box, named after its repo or worktree. <b>None sees another's windows</b>, and none sees yours. A box starts in 3 to 6 s and takes about 500 to 600 MB (a plain one: 1 to 3 s, under 250 MB).</p></div>
+        <div><h3>Subagents get a box each</h3><p>A lead agent gives each subagent a box and a brief of about 15 lines (<code>omabox brief</code>): its windows and the rules, <b>not the whole skill</b>.</p></div>
       </div>
-    </section>
-
-    <section id="for" aria-labelledby="h-for">
-      <div class="head split">
-        <div><span class="wsl"><b>3</b>for</span><h2 id="h-for">If your agent builds something with a screen, <i>it needs one.</i></h2></div>
-        <div><p class="lead">An agent that can see what it built gets UI work right. One that can't says "done" when it compiled. These are the four kinds of work agents take a box for.</p></div>
-      </div>
-      <div class="cards fors">
-        <a class="gcard" href="uses.html#apps"><div><h3>A desktop app</h3><p>GTK, Qt, Tauri, Electron, a TUI. Your agent launches the build, clicks through the change, and runs the tests that need a session: tray, notifications, keyring.</p><p class="q">“Add a dark-mode toggle and show me it works.”</p><span class="go">Desktop apps →</span></div></a>
-        <a class="gcard" href="uses.html#web"><div><h3>A web app or a game</h3><p>It opens the page in a real Chromium in the box, with real frames, and reads the page's errors. No browser window lands on your screen.</p><p class="q">“The canvas flickers when I resize. Find out why.”</p><span class="go">Web apps and games →</span></div></a>
-        <a class="gcard" href="uses.html#shells"><div><h3>A shell, a plugin, a theme</h3><p>A Quickshell or Waybar config, an Omarchy bar plugin, a theme. It loads it in a bar that isn't yours and checks the panel and the contrast first.</p><p class="q">“Check my theme. Is every label readable?”</p><span class="go">Shells, plugins, themes →</span></div></a>
-        <a class="gcard" href="uses.html#desk"><div><h3>Your own desktop</h3><p>Your Hyprland config and your shell, copied into a box. The agent tries a keybind, a layout, a rice change there and shows you, while you keep working in yours.</p><p class="q">“Try the new bar layout on my setup first.”</p><span class="go">Your own desktop →</span></div></a>
-      </div>
-      <p class="usemore">And more than building: demos with sound nobody hears, shots at 4K, monitors you don't own. <a class="more" href="uses.html">Every use case →</a></p>
-    </section>
-
-    <section id="loop" aria-labelledby="h-loop">
-      <div class="head split">
-        <div><span class="wsl"><b>4</b>the loop</span><h2 id="h-loop">Without a screen, "done" means <i>it compiled.</i></h2></div>
-        <div><p class="lead">With a box, the agent checks what it did. One call opens the app in a box, shoots it, and collects the errors it logged. The agent reads that, fixes, and looks again. <b>You get the last shot, not the first bug.</b></p></div>
-      </div>
-      <div class="ws" data-anim>
-        <div class="ws-bar"><span class="dots"><i></i><i></i><i></i></span><span class="t">claude · ~/code/app</span><button class="btn sm" type="button" id="loop-again">Play again</button></div>
-        <div class="loopws">
-<pre class="term" id="lterm"><span class="p">$</span> omabox look app -- ./build/app
-<span class="o">screenshot: /tmp/omabox-look-5cc72-221804.png
-window: app "Preferences" 640x480 (floating)</span>
-<span class="w">problems:
-  qrc:/Settings.qml:8: TypeError: Cannot read property 'checked' of null</span>
-<span class="o">exit 1</span>
-<span class="y">claude › The label runs under the switch, and Settings.qml:8 reads a row
-         that isn't there. Fixing both.</span>
-<span class="p">$</span> omabox look app -- ./build/app
-<span class="o">screenshot: /tmp/omabox-look-5cc72-221839.png
-window: app "Preferences" 640x480 (floating)</span>
-<span class="k">problems: none</span>
-<span class="o">exit 0</span>
-<span class="y">claude › Done: dark mode works, and here is the dialog.</span></pre>
-          <div class="lshot" aria-hidden="true">
-            <div class="desk box"><div class="dbar"><span class="wsn"><i class="on">1</i></span><span id="lname">box · look-5cc72</span><span>22:18</span></div>
-              <div class="pref" id="pref"><div class="wt">app · Preferences</div>
-                <div class="row r1"><span class="lb">Dark mode for every window</span><i class="tg on"></i></div>
-                <div class="row"><span class="lb">Compact rows</span><i class="tg"></i></div>
-                <span class="oops"></span></div></div>
-            <p class="cap2" id="lcap">The shot the agent reads. You never see it unless you ask.</p>
-          </div>
-        </div>
-      </div>
-      <div class="cols">
-        <div><h3>Text, when text will do</h3><p><code>tree</code> reads the app's controls as text, about 60 tokens where a whole-screen shot costs about 1.2k, so the loop <b>doesn't eat the context</b>.</p></div>
-        <div><h3>The same check, every build</h3><p><code>check</code> keeps what three runs agree on as the baseline, then <b>names the button that moved</b>, and by how many pixels.</p></div>
-        <div><h3>It knows when to stop waiting</h3><p>It waits until a window has settled, never sleeps, and a crash says it crashed, so an agent <b>never waits on a window that won't come</b>.</p></div>
-      </div>
-      <p class="usemore"><a class="more" href="how-it-works.html">How it works →</a></p>
-    </section>
-
-    <section id="ask" aria-labelledby="h-ask">
-      <div class="head split">
-        <div><span class="wsl"><b>5</b>ask your agent</span><h2 id="h-ask">You ask. <i>Your agent takes a box.</i></h2></div>
-        <div><p class="lead">Install once. A skill your agent already loads tells it when a task needs a screen. Your projects and prompts don't change. To see for yourself, ask for a box you can drive, or peek at any box live; the agent never notices.</p></div>
-      </div>
-      <div class="ws">
-        <div class="tabs" role="tablist" aria-label="Three things to ask">
-          <button role="tab" id="t0" aria-selected="true" aria-controls="pane">“Check the new settings dialog and show me.”</button>
-          <button role="tab" id="t1" aria-selected="false" aria-controls="pane" tabindex="-1">“Start a box with the app and the dev server running. I want to try it.”</button>
-          <button role="tab" id="t2" aria-selected="false" aria-controls="pane" tabindex="-1">“Try all three branches.”</button>
-        </div>
-        <div id="pane" role="tabpanel" aria-labelledby="t0">
-          <div class="tabpane" id="pane-term">
-            <div class="term" id="term" aria-live="off"></div>
-            <div class="peek"><div class="desk box" id="screen"><div class="dbar"><span class="wsn"><i class="on">1</i> <i>2</i> <i>3</i></span><span id="sname">box · app-5cc72cdc</span><span>22:18</span></div>
-              <div class="win appw hid" id="appw"><div class="wt">app</div><div class="in"><div class="sb"></div><div class="bd"><i style="width:70%"></i><i></i><i style="width:55%"></i><i style="width:80%"></i></div></div></div>
-              <div class="win termw hid" id="termw"><div class="wt">npm run dev</div><div class="wb">ready in 412 ms<br>➜ localhost:5173</div></div>
-              <div class="dlg" id="dlg">Settings<br>☑ <b>Dark mode</b><br>☐ Compact rows</div>
-              <span class="ring" id="clk"></span><div class="flash" id="flash"></div><span class="wslabel" id="wsl"></span></div>
-              <p class="cap2" id="pcap">What the box shows, as omabox peek would. You never see it unless you ask.</p></div>
-          </div>
-          <div class="tabpane" id="pane-lanes" hidden>
-            <div class="lanes"><div id="lanes" style="display:grid;gap:10px"></div><button class="btn addlane" id="addlane" type="button">+ Start another agent</button></div>
-            <pre class="ls" id="ls"></pre>
-          </div>
-        </div>
-      </div>
-      <p class="straight">Every command is yours to type too. But omabox is built to be driven by an agent: one call per step, answers in text, waits instead of sleeps. <b>Even to drive a box yourself, the fastest way in is to ask.</b></p>
     </section>
 
 
     <section id="safe" aria-labelledby="h-jail">
       <div class="head split">
-        <div><span class="wsl"><b>6</b>safety</span><h2 id="h-jail">It keeps windows out. <i>It doesn't fence the agent in.</i></h2></div>
+        <div><span class="wsl"><b>6</b>safety</span><h2 id="h-jail">Not a sandbox: <i>it hides the agent's windows, it doesn't limit the agent.</i></h2></div>
         <div><p class="lead">omabox is <b>not a security boundary</b>: a box shares your kernel, your GPU and, by default, your network. Your secret stores are never mounted in a box, and an opt-in guard makes a stray window fail instead of landing on your screen. To limit what the agent itself can read and reach, pair it with <a href="https://aijail.io">ai-jail</a>, by Fabio Akita: a jailed agent drives boxes of its own.</p></div>
       </div>
       <div class="ws pair" data-anim>
@@ -572,7 +584,7 @@ window: app "Preferences" 640x480 (floating)</span>
 
     <section id="open" aria-labelledby="h-open">
       <div class="head split">
-        <div><span class="wsl"><b>7</b>mit</span><h2 id="h-open">MIT, every line. <i>It's your computer.</i></h2></div>
+        <div><span class="wsl"><b>7</b>mit</span><h2 id="h-open">Open source, MIT, every line. <i>It's your computer.</i></h2></div>
         <div><p class="lead">omabox is built by builders, to make other builders' lives easier. All of it is MIT: read it, fork it, bend it to your machine, ship your own. Every fix someone sends makes it better for the next person. That's why it grew past Omarchy: <b>the builders on Hyprland are who it's for.</b></p></div>
       </div>
       <div class="ws open" data-anim>
@@ -610,7 +622,7 @@ window: app "Preferences" 640x480 (floating)</span>
     </section>
 
     <div class="inst" id="install">
-      <h2>Three minutes. <i>Then ask your agent.</i></h2>
+      <h2>Install: <i>three minutes, then ask your agent.</i></h2>
       <div class="icmd"><code>git clone https://github.com/diogochaves/omabox &amp;&amp; cd omabox &amp;&amp; ./install.sh</code><button type="button" data-copy>Copy</button></div>
       <ul class="where">
         <li><b>Omarchy 4.5 or later</b><span>boxes are Omarchy's desktop</span></li>
@@ -624,7 +636,7 @@ window: app "Preferences" 640x480 (floating)</span>
 
     <section id="new" aria-labelledby="h-new">
       <div class="head split">
-        <div><span class="wsl"><b>9</b>new in</span><h2 id="h-new">New in 1.14. <i>Try it, never install it.</i></h2></div>
+        <div><span class="wsl"><b>9</b>new in</span><h2 id="h-new">New in 1.14: <i>try a package in a box, without installing it.</i></h2></div>
         <div><p class="lead"><span class="rmeta"><b>1.14.0</b> · 2026-12-09 ·</span> What each release added that you would notice is on the <a href="changelog.html">changelog</a>, every release back to 0.1.</p></div>
       </div>
       <ul class="hls">

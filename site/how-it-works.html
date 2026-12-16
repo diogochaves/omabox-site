@@ -82,10 +82,10 @@
   <section class="page">
     <div class="head">
       <p class="tag">How it works</p>
-      <h1>A whole desktop for every agent, <i>none of it on yours.</i></h1>
-      <p class="lead">A box is a real Hyprland desktop: its own compositor, its own session bus, on a screen only it can see.
-        On Omarchy it is Omarchy's, with your theme and bar. Here is how an agent uses one, and what it keeps off your
-        desktop.</p>
+      <h1>How omabox works: <i>a hidden desktop for each agent, none of it on yours.</i></h1>
+      <p class="lead">omabox gives each coding agent a <b>box</b>: a real Hyprland desktop running on your machine, on a screen only the
+        agent can see. The agent opens, clicks and screenshots its work there. This page is how an agent uses a box, what a box is,
+        and what it keeps off your desktop.</p>
     </div>
 
     <section class="grp" id="steps" data-anim>
@@ -182,7 +182,7 @@
         without changing your projects.</p>
       <div class="grid2">
         <div class="card"><div class="in"><h3>A skill they already load</h3>
-          <p><code>omabox setup</code> (<code>install.sh</code> runs it) puts the <code>omabox</code> skill wherever Omarchy puts its own. Agents load it for GUI apps, screenshots, shell plugins and tests that touch the desktop. Since 1.5 its core is 3.6 KB and opens with the four looks (<code>look app</code>, <code>plugin</code>, <code>theme</code>, <code>page</code>); the rest is in reference pages the agent reads by task.</p>
+          <p><code>omabox setup</code> (<code>install.sh</code> runs it) puts the <code>omabox</code> skill wherever Omarchy puts its own. Agents load it for GUI apps, screenshots, shell plugins and tests that touch the desktop. Its core is under 6 KB and opens with the four looks (<code>look app</code>, <code>plugin</code>, <code>theme</code>, <code>page</code>); the rest is in reference pages the agent reads by task.</p>
           <div class="chips"><span class="chip">Claude Code</span><span class="chip">Codex</span><span class="chip">OpenCode</span><span class="chip">pi</span><span class="chip">Hermes</span></div></div></div>
         <div class="card"><div class="in"><h3>Subagents get a brief</h3><p><code>omabox brief -b NAME</code> prints what a subagent needs: the box, its windows, each with a word that finds it, and the rules. It costs a quarter of the skill or less.</p>
           <pre class="code"><span class="p">$ </span>omabox brief -b app-menu-3b7a6c11</pre></div></div>
@@ -196,7 +196,7 @@
         <div class="card"><div class="in"><h3>Sign in once, every box starts signed in</h3><p>An app that needs an account, a PIN or a library: set it up in a box once and <code>omabox save</code> it. Boxes started <code>--from</code> the save open with it already set up, keyring included.</p>
           <pre class="code"><span class="p">$ </span>omabox save signed-in
 <span class="p">$ </span>omabox up --from signed-in</pre></div></div>
-        <div class="card"><div class="in"><h3>It says who did what</h3><p>When several agents share a box, its command log says who clicked, typed or reloaded what: every omabox command run against it, by which session, jailed or not, and how it ended, after <code>down</code> too. Typed text and passwords are never in it. New in 1.5.</p>
+        <div class="card"><div class="in"><h3>It says who did what</h3><p>When several agents share a box, its command log says who clicked, typed or reloaded what: every omabox command run against it, by which session, jailed or not, and how it ended, after <code>down</code> too. Typed text and passwords are never in it.</p>
           <pre class="code"><span class="p">$ </span>omabox log commands</pre></div></div>
         <div class="card optin"><div class="in"><p class="tag">Opt-in</p><h3>Report what omabox got wrong</h3><p><code>omabox setup --feedback-skill</code> adds <code>/omabox-feedback</code>. Your agent looks back through the session for omabox failures, takes your paths, names and tokens out, and files them on your yes.</p>
           <pre class="code"><span class="p">$ </span>omabox setup --feedback-skill</pre></div></div>

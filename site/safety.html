@@ -1,6 +1,6 @@
 <style>
 /* /safety: not a security boundary. What a box can touch, your seat, the guard, protected ports, the
-   rules (SECURITY.md), the hardening since 1.0, and ai-jail to fence the agent itself (was /compare). */
+   rules (SECURITY.md), the hardening, and ai-jail to fence the agent itself (was /compare). */
 
 .card ul { margin: 0; padding-left: 18px; display: grid; gap: 7px; color: var(--ink-2); font-size: 15px; }
 .yes li::marker { color: var(--box); } .no li::marker { color: var(--warn); }
@@ -232,10 +232,10 @@
     </section>
 
     <section class="grp" id="hardening" data-rail="hardening">
-      <p class="tag">Since 1.0</p>
-      <h2>Rewritten in Rust, <i>and tighter for it.</i></h2>
-      <p class="lead">1.0 made omabox one Rust binary, and each release since has closed more ways for a box to reach what is
-        yours. A few of them:</p>
+      <p class="tag">Hardening</p>
+      <h2>How a box is kept <i>from reaching what is yours.</i></h2>
+      <p class="lead">omabox is one Rust binary, and each release closes more ways for a box to reach what is yours. A few of
+        them:</p>
       <div class="grid3">
         <div class="card"><div class="in"><h3>Your terminal stays yours</h3><p>A command in a box runs in a session of its own, with no controlling terminal: it can't read what you type, write to your terminal or signal it. Ctrl-C still reaches it.</p></div></div>
         <div class="card"><div class="in"><h3>Its display, and only its display</h3><p><code>omabox env</code> and <code>peek</code> name the box's Wayland socket through a hard link the box can't swap, so a host tool never lands on another display.</p></div></div>
