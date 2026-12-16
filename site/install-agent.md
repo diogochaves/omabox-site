@@ -14,7 +14,7 @@ $ Hyprland --version
 $ cat /etc/os-release
 ```
 
-- **Omarchy 4.5 or later** (`omarchy-version`; 4.6's release candidate is tested): boxes are Omarchy's
+- **Omarchy 4.5 or later** (`omarchy-version`; 4.6 is tested): boxes are Omarchy's
   desktop. On 4.0 `up` refuses an Omarchy box since omabox 1.8.0; `omarchy update` brings 4.5, and plain
   boxes (`--desktop plain`) still run there.
 - **Arch without Omarchy, Fedora 45, Debian sid, openSUSE Tumbleweed**: boxes are plain Hyprland. On
