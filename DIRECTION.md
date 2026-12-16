@@ -11,6 +11,21 @@ live since 2026-10-27), published as a claude.ai artifact:
 <https://claude.ai/artifact/TvfdLN5NpYnTR6VoLxc17d>). Older drafts are in `reference/`, to mine for
 parts (see `reference/README.md`).
 
+## Decisions (2026-12-16): what it is and what it's for, first (branch `site-clear`, in review)
+
+Diogo: neither the site nor the README says in clear, simple terms what omabox is and what it can be
+used for. The site goes first; the README follows its opening once Diogo has approved it.
+
+- **Every page opens with what it is.** The home page's headline is a definition, not a promise ("A
+  desktop of its own for every coding agent. Yours stays untouched."), and its lead names the
+  category (a command-line tool for Linux with Hyprland) and the word "box" before any section uses
+  it. This replaces the 2026-11-25 headline.
+- **Home page order:** what it is, what you can use it for, how it works in three steps, the loop,
+  the With/Without scene (the proof, no longer second), safety, MIT, install, new in.
+- **Headings label their section** ("What you can use it for", "How it works"); the line with
+  character comes after the colon.
+- **No release history on evergreen pages** ("since 1.5", "new in 1.5"): that is `/changelog`'s.
+
 ## Decisions (2026-11-25): the 1.5 site, rewritten around why
 
 Diogo: the site was a release behind (1.0.0; omabox was at 1.5.3) and didn't make clear what omabox
