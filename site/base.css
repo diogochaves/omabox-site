@@ -128,7 +128,8 @@ section { position: relative; scroll-margin-top: 70px; }
 /* the other pages: a head under the bar, then groups */
 .page { padding-block: 72px 40px; }
 @media (min-width: 1080px) { .page { padding-block: 96px 56px; } }
-.page > .head { margin-bottom: 8px; }
+.page > .head { margin-bottom: 8px; max-width: none; }
+.page > .head > :not(h1) { max-width: 760px; }
 .grp { padding-top: 96px; scroll-margin-top: 70px; }
 .grp > h2 { margin-bottom: 14px; }
 .grp > .lead { margin-bottom: 28px; }

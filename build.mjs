@@ -38,7 +38,7 @@ const isPerson = c => c.type === "User" && !c.login.endsWith("[bot]") && !AGENT.
 const PAGES = [
   { src: "omabox.html", out: "index.html", path: "/", home: true,
     title: "omabox: a desktop of its own for every coding agent",
-    desc: "omabox is a command-line tool for Linux with Hyprland. It gives each coding agent a desktop of its own that you never see, where the agent runs, clicks and screenshots what it builds. Your desktop stays untouched: no windows popping up, no cursor jumps, no stolen focus, no prompts.",
+    desc: "omabox is a command-line tool for Linux with Hyprland. It gives each coding agent a desktop of its own, off your screen unless you ask to look, where the agent runs, clicks and screenshots what it builds. Your desktop stays untouched: no windows popping up, no cursor jumps, no stolen focus, no prompts.",
     card: "A desktop of its own for every coding agent. Yours stays untouched." },
   { src: "uses.html", out: "uses.html", path: "/uses", name: "Use cases",
     title: "What you can use omabox for",
@@ -68,7 +68,7 @@ const PAGES = [
 
 // What omabox is, in three lines, at the top of /llms.txt (the home page's words).
 const LLMS_SUMMARY = [
-  "omabox is a command-line tool for Linux with Hyprland. It gives each coding agent a desktop of its own that you never see, called a box, where the agent runs, clicks and screenshots what it builds: one per agent, gone when the agent is.",
+  "omabox is a command-line tool for Linux with Hyprland. It gives each coding agent a desktop of its own, called a box, off your screen unless you ask to look, where the agent runs, clicks and screenshots what it builds: one per agent, gone when the agent is.",
   "Your own desktop stays yours: no windows popping up, no cursor jumps, no stolen focus, no prompts. Built for agents to drive; not a security boundary.",
   "On any Hyprland 0.56 or later (Omarchy 4.5, Arch, Fedora, Debian, openSUSE), fullest on Omarchy; AMD, Intel or NVIDIA GPUs. MIT, every line.",
 ];
