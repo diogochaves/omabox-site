@@ -37,9 +37,8 @@
     <div class="head">
       <p class="tag">Install</p>
       <h1>Install omabox: <i>three minutes, then ask your agent.</i></h1>
-      <p class="lead">omabox installs from its git repository, into your home. On Arch it asks for <code>sudo</code> only to
-        install packages it needs that you don't have yet; on other distributions it prints the line that installs them and
-        stops.</p>
+      <p class="lead">On Arch and Omarchy, each release is a <a href="#install">ready package</a>: nothing to compile, no Rust. On
+        Fedora, Debian sid and openSUSE Tumbleweed, or if you'd rather build it, one line does it, into your home:</p>
       <div class="bar">
         <div class="icmd"><code id="cmd">git clone https://github.com/diogochaves/omabox &amp;&amp; cd omabox &amp;&amp; ./install.sh</code><button type="button" id="copy">Copy</button></div>
         <p class="ask">Or ask your agent: <b>"Install omabox. The guide is at omabox.app/install.md."</b> It stops for you where
@@ -69,14 +68,14 @@
       </div>
       <div class="two" style="margin-top:14px">
         <div class="card"><div class="in"><h3>Also</h3><ul>
-          <li><b>Rust:</b> omabox is one binary, built by <code>./install.sh</code>. With no <code>cargo</code>, it installs
-            Arch's <code>rust</code>, or names your distribution's; the first build fetches its crates.</li>
+          <li><b>Rust</b>, only to build it from source: with no <code>cargo</code>, <code>./install.sh</code> installs Arch's
+            <code>rust</code>, or names your distribution's; the first build fetches its crates. The package needs none.</li>
           <li><b>nftables</b> (<code>nft</code>), only if you set protected ports</li>
           <li>For agents to reach for it on their own, one the skill is installed for: Claude Code, Codex, OpenCode, pi or
             Hermes</li></ul></div></div>
         <div class="card"><div class="in"><h3>aquamarine, and NVIDIA</h3>
-          <p><code>install.sh</code> builds a private copy of aquamarine (Hyprland's backend library) inside the clone; your
-            system's isn't touched. Headless boxes on NVIDIA need its fix until a system aquamarine has
+          <p>omabox can run boxes on a private copy of aquamarine (Hyprland's backend library); your system's isn't touched.
+            <code>install.sh</code> builds it; with the package, <code>omabox setup --aquamarine</code> does. Headless boxes on NVIDIA need its fix until a system aquamarine has
             <a href="https://github.com/hyprwm/aquamarine/pull/415">PR #415</a> (0.16.0 does), and it carries omabox's own fixes for
             boxes you drive (a held key, your pointer across a box's monitor windows), which no system copy has.</p>
           <p>With several GPUs, <code>omabox config gpu</code> picks the one headless boxes render on, and
@@ -87,7 +86,18 @@
     <section class="grp" id="install">
       <h2>Install and check</h2>
       <div class="two">
-        <div class="card"><div class="in"><h3>Install</h3>
+        <div class="card key span2"><div class="in"><h3>On Arch and Omarchy: the package</h3>
+          <pre class="code"><span class="o"># in an empty folder</span>
+<span class="p">$ </span>v=<span class="ver">1.19.0</span>; at=https://github.com/diogochaves/omabox/releases/download/v$v
+<span class="p">$ </span>curl -fLO $at/omabox-$v-1-x86_64.pkg.tar.zst -O $at/SHA256SUMS
+<span class="p">$ </span>sha256sum -c --ignore-missing SHA256SUMS          <span class="o"># must say OK</span>
+<span class="p">$ </span>sudo pacman -U ./omabox-$v-1-x86_64.pkg.tar.zst   <span class="o"># and what it needs from your repositories</span>
+<span class="p">$ </span>omabox setup                                      <span class="o"># the skill, the bar widget; asks about the guard</span>
+<span class="p">$ </span>omabox doctor --smoke                             <span class="o"># what is still missing, then a box, a shot, down</span></pre>
+          <p>Download it first: <code>pacman -U</code> on the address itself fails, as the package isn't signed. Its checksum is
+            what you check. If you drive boxes yourself (<code>up --interactive</code>), <code>omabox setup --aquamarine</code>
+            compiles omabox's own fixes for them.</p></div></div>
+        <div class="card"><div class="in"><h3>From source, on any of them</h3>
           <pre class="code"><span class="p">$ </span>git clone https://github.com/diogochaves/omabox && cd omabox
 <span class="p">$ </span>./install.sh           <span class="o"># packages, omabox, links; asks about the bar widget and the guard</span>
 <span class="p">$ </span>./install.sh --check   <span class="o"># then starts a box, screenshots it, takes it down</span></pre>
@@ -97,7 +107,7 @@
             …</code>) and stops: run it, then <code>./install.sh</code> again. Then it builds omabox and aquamarine and runs
             <code>omabox setup</code>.</p></div></div>
         <div class="card"><div class="in"><h3>What setup does</h3><ul>
-          <li>Links <code>~/.local/bin/omabox</code></li>
+          <li>From source, links <code>~/.local/bin/omabox</code></li>
           <li>Puts the agent skill wherever Omarchy puts its own skills (<code>~/.agents</code>, <code>~/.claude</code>,
             <code>~/.codex</code>, <code>~/.pi/agent</code>, <code>~/.hermes</code>)</li>
           <li>On Omarchy, links the bar widget and asks whether to put it in your bar</li>
@@ -115,7 +125,9 @@ ok    userns         unprivileged user namespaces: unshare and bwrap make them
 ok    tun            /dev/net/tun, a connected box's network
 ...</span>
 <span class="p">$ </span>omabox doctor --smoke</pre>
-          <p class="caption" style="margin:0">An excerpt, on Omarchy.</p></div></div>
+          <p class="caption" style="margin:0">An excerpt, on Omarchy.</p>
+          <p><b>"died while starting" after a system update?</b> No omabox before 1.19.0 starts a box with passt 2026_12_23, which
+            Arch and Debian sid have. <a href="#update">Update omabox</a>.</p></div></div>
       </div>
     </section>
 
@@ -136,6 +148,10 @@ ok    tun            /dev/net/tun, a connected box's network
       <h2>Update and remove</h2>
       <div class="two ur">
         <div class="card"><div class="in"><h3>Update</h3>
+          <p><b>The package:</b> install the new one over the old with the <a href="#install">commands above</a>, then start your
+            boxes again. No system update brings it, security fixes included. <code>omabox config update-check on</code> has
+            <code>omabox doctor</code> say when one is out (it asks GitHub at most once a day; off by default).</p>
+          <p><b>From source:</b></p>
           <pre class="code"><span class="p">$ </span>git pull && ./install.sh</pre>
           <p>Run it after a Hyprland upgrade too. <code>omabox --version</code> says which aquamarine boxes use. After an
             upgrade the bar runs the old widget until the shell restarts; its panel says so. Boxes already up keep the Hyprland
@@ -144,12 +160,14 @@ ok    tun            /dev/net/tun, a connected box's network
         <div class="card"><div class="in"><h3>Remove</h3>
           <pre class="code"><span class="p">$ </span>omabox down --all                         <span class="o"># every box</span>
 <span class="p">$ </span>omabox setup --remove                     <span class="o"># guard and broker off, widget off, links gone</span>
-<span class="p">$ </span>rm -rf ~/.config/omabox ~/.cache/omabox   <span class="o"># settings, and box HOMEs a crash left behind</span>
-<span class="p">$ </span>rm -rf ~/.local/share/omabox              <span class="o"># saves, if you made any</span></pre>
-          <p>Run <code>setup --remove</code> before you delete the clone: once omabox is gone there is no <code>guard off</code>
-            left to run. Then delete the clone. The packages <code>install.sh</code> added stay; it printed them as
-            <code>missing:</code> if there were any. The <a href="https://github.com/diogochaves/omabox#install">README</a> has
-            the details.</p></div></div>
+<span class="p">$ </span>sudo pacman -Rns omabox                   <span class="o"># the package; from source, delete the clone</span>
+<span class="p">$ </span>rm -rf ~/.config/omabox                   <span class="o"># settings</span>
+<span class="p">$ </span>rm -rf ~/.cache/omabox ~/.local/state/omabox   <span class="o"># caches, logs</span>
+<span class="p">$ </span>rm -rf ~/.local/share/omabox              <span class="o"># saves and recordings, if you made any</span></pre>
+          <p>Run <code>setup --remove</code> before omabox itself goes: after that there is no <code>guard off</code>
+            left to run. The packages <code>install.sh</code> added stay; it printed them as
+            <code>missing:</code> if there were any. <a href="https://github.com/diogochaves/omabox/blob/main/docs/install.md">docs/install.md</a>
+            has the details, and how to move from a clone to the package.</p></div></div>
       </div>
     </section>
 
@@ -182,8 +200,9 @@ ok    tun            /dev/net/tun, a connected box's network
           a real hotplug), real input devices and suspend never run in it, and its lock screen takes no real password. With
           <code>--audio</code> it gets a speaker nobody hears, never your sound card. For the installer, system services or a
           reboot, a VM is the tool.</li>
-        <li><b>No wgpu apps on NVIDIA.</b> Apps drawn with wgpu (eframe's default renderer, iced, Bevy) don't start in a box on
-          NVIDIA: give them a GL renderer, or a box on an AMD or Intel GPU. <a href="develop.html#limits">Develop</a> has the
+        <li><b>No Vulkan apps on an NVIDIA card with a screen connected.</b> Godot, and apps drawn with wgpu (eframe's default
+          renderer, iced, Bevy), open no window there, and omabox says why: give them a GL renderer, or a box on an AMD or
+          Intel GPU. On a card that drives no screen they start. <a href="develop.html#limits">Develop</a> has the
           details.</li>
         <li><b>Not a security boundary.</b> A box shares your kernel, your GPU and, by default, your network. For a fence around
           the agent, use <a href="safety.html#ai-jail">ai-jail</a> with it. What a box does keep out, and the test for each
@@ -222,7 +241,10 @@ ok    tun            /dev/net/tun, a connected box's network
           <code>--net isolated</code>, your network. For a fence around the agent, use <a href="safety.html#ai-jail">ai-jail</a>; for
           hostile code, a VM. <a href="safety.html">Safety →</a></p></details>
         <details><summary>Which GPUs does it work on?</summary><p>AMD, Intel and NVIDIA. On NVIDIA, headless boxes need a fix to
-          aquamarine that <code>install.sh</code> builds for you; <a href="#need">Where it runs</a> has the details.</p></details>
+          aquamarine: 0.16.0 has it, and omabox builds it for an older one; <a href="#need">Where it runs</a> has the details.</p></details>
+        <details><summary>What if the agent needs my password?</summary><p>You type it into its box yourself, never in the chat:
+          <code>omabox peek --take</code> lends you the box, and the agent's input is refused until you give it back.
+          <a href="how-it-works.html#inside">How →</a></p></details>
         <details><summary>Does peeking slow the agent down?</summary><p>No. Peek only copies frames out of the box.</p></details>
       </div>
     </section>

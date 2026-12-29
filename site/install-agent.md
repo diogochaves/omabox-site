@@ -24,18 +24,34 @@ $ cat /etc/os-release
 
 ## Install
 
+**On Arch and Omarchy, the package.** Nothing to compile. Download it and check its sum, in a folder of its own:
+
+```
+$ mkdir -p ~/Downloads/omabox-package && cd ~/Downloads/omabox-package
+$ v=$(curl -fsSL -o /dev/null -w '%{url_effective}' https://github.com/diogochaves/omabox/releases/latest | sed 's|.*/v||')
+$ curl -fLO "https://github.com/diogochaves/omabox/releases/download/v$v/omabox-$v-1-x86_64.pkg.tar.zst"
+$ curl -fLO "https://github.com/diogochaves/omabox/releases/download/v$v/SHA256SUMS"
+$ sha256sum -c --ignore-missing SHA256SUMS
+$ echo "sudo pacman -U $PWD/omabox-$v-1-x86_64.pkg.tar.zst"
+```
+
+The sum must say `OK`; if it doesn't, stop and tell your user. Then ask your user to run the line the last
+command printed, in their own terminal, and wait for them. After it, run `omabox setup` yourself.
+
+**On Fedora, Debian sid and openSUSE Tumbleweed**, or where your user wants it built from source:
+
 ```
 $ git clone https://github.com/diogochaves/omabox && cd omabox && ./install.sh
 ```
 
 ## What is your user's, not yours
 
-- **Packages.** If some are missing, `install.sh` prints them after `missing:` and stops with the
+- **Packages.** The `pacman -U` line above is theirs to run. From source, if some packages are missing, `install.sh` prints them after `missing:` and stops with the
   command that installs them (`sudo pacman -S --needed …`, `sudo apt install …`, `sudo dnf install …`
   or `sudo zypper install …`). Don't run sudo yourself: ask your user to run that command in their
   own terminal, wait for them, then run `./install.sh` again. It ends with `==> Done`.
-- **Two choices.** `omabox setup` (`install.sh` runs it) asks nothing without a terminal, and changes
-  nothing: it prints the commands it didn't run, `omarchy plugin enable chaves.omabox` for the widget
+- **Two choices.** `omabox setup` (you run it after the package; `install.sh` runs it itself) asks nothing without a terminal, and leaves
+  both as they are: it prints the commands it didn't run, `omarchy plugin enable chaves.omabox` for the widget
   in their bar (on Omarchy only) and `omabox guard on` for the agent guard. Ask your user about both,
   and run what they choose. The guard applies to new agent sessions.
 - If your shell gives commands a terminal nobody answers, setup's question and sudo wait for ever:
@@ -44,16 +60,18 @@ $ git clone https://github.com/diogochaves/omabox && cd omabox && ./install.sh
 ## Check it works
 
 ```
-$ ./install.sh --check
+$ omabox doctor --smoke
 ```
 
-It starts a box, takes a screenshot and takes it down: exit 0 means boxes work. On a machine without
+It checks what a box needs, then starts one, takes a screenshot and takes it down: exit 0 means boxes work. On a machine without
 GPU rendering (a VM without 3D acceleration) it fails with "box ... died while starting".
 
-If a box won't start, run `omabox doctor`. It checks what a box needs and changes nothing; each check
+If a box won't start, read its output, or run `omabox doctor` alone, which changes nothing: each check
 that fails has a `fix:` line with the command that installs it for this distribution. Show your user
-the failing lines and their fixes; the sudo ones are theirs to run. `omabox doctor --smoke` also
-starts a box once every check passes.
+the failing lines and their fixes; the sudo ones are theirs to run.
+
+omabox already installed, and boxes that "died while starting" since a system update? No omabox before
+1.19.0 (`omabox --version`) starts a box with passt 2026_12_23: update it with the commands above.
 
 ## Then
 

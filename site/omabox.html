@@ -146,6 +146,8 @@
 .win .wb { padding: 8px; display: grid; gap: 6px; align-content: start; }
 .win .wb i { display: block; height: 6px; border-radius: 3px; background: rgb(255 255 255 / .09); }
 .cols.steps { margin-bottom: 28px; }
+@media (min-width: 761px) { .cols.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .cols.four { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 32px; } }
 .ring { position: absolute; width: 24px; height: 24px; margin: -12px 0 0 -12px; border: 2px solid var(--box); border-radius: 50%; opacity: 0; pointer-events: none; }
 .ring.go { animation: ring .6s ease-out; }
 @keyframes ring { 0% { opacity: 1; transform: scale(.3); } 100% { opacity: 0; transform: scale(1.5); } }
@@ -381,7 +383,7 @@
 <main id="top">
   <div class="wrap">
     <div class="hero">
-      <div class="hero-h"><a class="pill" href="#new"><b>1.14</b>New: try a shell or an AUR package in a box, never installed →</a>
+      <div class="hero-h"><a class="pill" href="#new"><b>1.19</b>New since 1.14: agents press a button by its name →</a>
         <h1>A desktop of its own for every coding agent. <i>Yours stays untouched.</i></h1></div>
       <div class="hero-b">
         <div><p class="lead">omabox is a command-line tool for Linux with Hyprland. It gives each coding agent a whole desktop of its own, called a <b>box</b>, where the agent runs, clicks and screenshots what it is building. The agent checks its own work, and nothing appears on your screen unless you ask: you can watch any box live, or take the wheel.</p>
@@ -432,7 +434,7 @@
         <div><p class="lead">You don't drive a box; your agent does. omabox adds one command, <code>omabox</code>, and a skill that tells your agent when and how to use it.</p></div>
       </div>
       <div class="cols steps">
-        <div><h3>1. Install it once</h3><p>One command, about three minutes. It builds omabox and gives the skill to Claude Code, Codex, OpenCode, pi and Hermes. <b>Your projects don't change.</b></p></div>
+        <div><h3>1. Install it once</h3><p>On Arch and Omarchy, a ready package. Elsewhere, one command that builds it in about three minutes. <code>omabox setup</code> gives the skill to Claude Code, Codex, OpenCode, pi and Hermes. <b>Your projects don't change.</b></p></div>
         <div><h3>2. Ask as you always do</h3><p>When a task needs a screen (an app to run, a page to open, a screenshot), the agent <b>starts a box by itself</b>, in a few seconds.</p></div>
         <div><h3>3. It checks, then shows you</h3><p>It runs what it built in the box, looks, fixes and looks again. You get the result. <b>The box is gone when the agent exits.</b></p></div>
       </div>
@@ -493,8 +495,9 @@ window: app "Preferences" 640x480 (floating)</span>
           </div>
         </div>
       </div>
-      <div class="cols">
+      <div class="cols four">
         <div><h3>It reads the screen as text</h3><p><code>tree</code> reads the app's controls as text, about 60 tokens where a whole-screen shot costs about 1.2k, so the loop <b>doesn't eat the context</b>.</p></div>
+        <div><h3>It presses a button by its name</h3><p><code>omabox press Save</code> works the control itself, no coordinates to guess, and <b>says what that changed</b>: a box ticked, a dialog opened, or nothing.</p></div>
         <div><h3>It runs the same check on every build</h3><p><code>check</code> keeps what three runs agree on as the baseline, then <b>names the button that moved</b>, and by how many pixels.</p></div>
         <div><h3>It waits for the window, not a timer</h3><p>It waits until a window has settled, never sleeps, and a crash says it crashed, so an agent <b>never waits on a window that won't come</b>.</p></div>
       </div>
@@ -577,6 +580,7 @@ window: app "Preferences" 640x480 (floating)</span>
         <div class="recipes">
           <div><h3>Never in a box</h3><p class="capt">Your <code>~/.ssh</code>, keyrings, cloud and agent credentials, browser profiles, and your HOME itself, whatever you pass. A box's HOME is fake, and goes with it.</p></div>
           <div><h3>The guard, if you want it</h3><p class="capt">Agents' shells get a display that doesn't exist, so a window, <code>hyprctl</code> or <code>grim</code> outside a box fails with an error that says "use a box".</p></div>
+          <div><h3>When it needs you</h3><p class="capt">One thing can reach your screen unasked: <code>omabox ask</code>, a notification with one button that lends you the box. You type the password there, never in the chat.</p></div>
           <div class="ctas"><a class="btn" href="safety.html">What a box can touch</a><a class="more" href="safety.html#ai-jail">With ai-jail →</a></div>
         </div>
       </div>
@@ -613,6 +617,8 @@ window: app "Preferences" 640x480 (floating)</span>
             <li><a href="https://github.com/iam4x" title="iam4x"><img src="media/avatar-iam4x.jpg" alt="iam4x" width="38" height="38" loading="lazy"></a></li>
             <li><a href="https://github.com/OmarGonD" title="OmarGonD"><img src="media/avatar-omargond.jpg" alt="OmarGonD" width="38" height="38" loading="lazy"></a></li>
             <li><a href="https://github.com/overp0werj0int" title="overp0werj0int"><img src="media/avatar-overp0werj0int.jpg" alt="overp0werj0int" width="38" height="38" loading="lazy"></a></li>
+            <li><a href="https://github.com/kzagoris" title="kzagoris"><img src="media/avatar-kzagoris.jpg" alt="kzagoris" width="38" height="38" loading="lazy"></a></li>
+            <li><a href="https://github.com/yamz8" title="yamz8"><img src="media/avatar-yamz8.jpg" alt="yamz8" width="38" height="38" loading="lazy"></a></li>
             <!-- /contributors -->
             <li><span class="you2" title="you">+</span></li>
           </ul>
@@ -624,6 +630,7 @@ window: app "Preferences" 640x480 (floating)</span>
 
     <div class="inst" id="install">
       <h2>Install: <i>three minutes, then ask your agent.</i></h2>
+      <p class="req">On Arch and Omarchy, <a href="install.html#install">install the ready package</a>: nothing to compile. On Fedora, Debian sid and openSUSE, or to build it yourself:</p>
       <div class="icmd"><code>git clone https://github.com/diogochaves/omabox &amp;&amp; cd omabox &amp;&amp; ./install.sh</code><button type="button" data-copy>Copy</button></div>
       <ul class="where">
         <li><b>Omarchy 4.5 or later</b><span>boxes are Omarchy's desktop</span></li>
@@ -631,29 +638,29 @@ window: app "Preferences" 640x480 (floating)</span>
         <li><b>Hyprland 0.56+</b><span>with its Lua config</span></li>
         <li><b>AMD, Intel or NVIDIA</b><span>a GPU render node</span></li>
       </ul>
-      <p class="req"><code>./install.sh --check</code> starts a box, shoots it and takes it down. Then ask your agent to check something it built.</p>
+      <p class="req"><code>omabox doctor --smoke</code> starts a box, shoots it and takes it down. Then ask your agent to check something it built.</p>
       <div class="ctas" style="justify-content:center"><a class="btn solid" href="install.html">Install guide</a><a class="btn" href="desktops.html">Where it runs</a><a class="btn" href="https://github.com/diogochaves/omabox">GitHub</a></div>
     </div>
 
     <section id="new" aria-labelledby="h-new">
       <div class="head split">
-        <div><span class="wsl"><b>9</b>new in</span><h2 id="h-new">New in 1.14: <i>try a package in a box, without installing it.</i></h2></div>
-        <div><p class="lead"><span class="rmeta"><b>1.14.0</b> · 2026-12-09 ·</span> What each release added that you would notice is on the <a href="changelog.html">changelog</a>, every release back to 0.1.</p></div>
+        <div><span class="wsl"><b>9</b>new in</span><h2 id="h-new">New since 1.14: <i>press a button by its name.</i></h2></div>
+        <div><p class="lead"><span class="rmeta"><b>1.15 to 1.19</b> · December 2026 ·</span> What each release added that you would notice is on the <a href="changelog.html">changelog</a>, every release back to 0.1.</p></div>
       </div>
       <ul class="hls">
-        <li><h3>Packages over the box</h3><p><code>up --pkg</code> lays Arch's packages over a box's <code>/usr</code>, signatures checked, scriptlets never run. Try a shell you don't have; nothing is installed on your machine.</p><pre><span class="p">$</span> omabox up --pkg waybar</pre></li>
-        <li><h3>The AUR, in a box</h3><p><code>aur build</code> shows the recipe and builds nothing until you've read it. Then makepkg runs in a box with no network, never on your host.</p><pre><span class="p">$</span> omabox aur build pfetch</pre></li>
-        <li><h3>As if installed</h3><p>The caches pacman's hooks would build are built for the box, so a package's icon shows in a launcher and its schemas are found.</p><pre>the desktop files' MIME cache</pre></li>
-        <li><h3>Your shell, checked</h3><p>A shell omabox knows (Noctalia, Caelestia, Waybar, Dux) gets in a plain box what a desk box gives it: lock and idle off, and the version it was checked on.</p><pre>checked on 0.16.0</pre></li>
+        <li><h3>Press it by name</h3><p><code>controls</code> numbers what can be pressed in a window; <code>press</code> presses it, fills a field or picks an option, then prints only what changed.</p><pre><span class="p">$</span> omabox press Save</pre></li>
+        <li><h3>A box lent to you</h3><p>A password, a 2FA code, a captcha: you type it in the agent's box yourself. The agent's input is refused until you give the box back.</p><pre><span class="p">$</span> omabox peek --take</pre></li>
+        <li><h3>A ready package</h3><p>Arch and Omarchy get a package with each release: download it, check its sum, install it. No Rust, nothing to compile.</p><pre><span class="p">$</span> sudo pacman -U ./omabox-*</pre></li>
+        <li><h3>The key and the shot</h3><p><code>keys</code>, <code>click</code> and <code>press</code> take the screenshot themselves once the screen has settled: one call where there were two.</p><pre><span class="p">$</span> omabox keys --shot super+space</pre></li>
       </ul>
-      <p class="usemore"><a class="more" href="changelog.html">1.13: your shell, checked · 1.10: HOME in RAM · every release →</a></p>
+      <p class="usemore"><a class="more" href="changelog.html">1.14: packages over a box · 1.13: your shell, checked · every release →</a></p>
     </section>
 
     <a class="strip" href="https://github.com/diogochaves/omabox/issues/new"><b>Tell us your setup</b><span>A shell, a distro or a job a box doesn't do yet: open an issue →</span></a>
 
   <footer>
     <div class="fl"><a href="uses.html">Use cases</a><a href="how-it-works.html">How it works</a><a href="desktops.html">Desktops</a><a href="develop.html">Develop</a><a href="commands.html">Commands</a><a href="safety.html">Safety</a><a href="changelog.html">Changelog</a><a href="install.html">Install</a><a href="https://github.com/diogochaves/omabox">GitHub</a><a href="https://github.com/diogochaves/omabox/blob/main/LICENSE">MIT license</a></div>
-    <p>omabox <a href="changelog.html"><span class="ver">1.14.0</span></a>, MIT license, all of it. An independent community project, not affiliated with or endorsed by Omarchy or Hyprland. Every screenshot here was taken by omabox, in a box.</p>
+    <p>omabox <a href="changelog.html"><span class="ver">1.19.0</span></a>, MIT license, all of it. An independent community project, not affiliated with or endorsed by Omarchy or Hyprland. Every screenshot here was taken by omabox, in a box.</p>
   </footer>
   </div>
 </main>

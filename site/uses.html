@@ -100,7 +100,7 @@
           <ol class="flow">
             <li class="ask"><p class="who">You ask</p><p>“Add the settings dialog and make sure it works.”</p></li>
             <li class="box"><p class="who">In the box</p><p>It builds, opens the app with <code>look app</code> and gets back
-              its window's shot and any error it printed. It clicks through with <code>keys</code> and <code>click</code>,
+              its window's shot and any error it printed. It clicks through with <code>press</code> and <code>keys</code>,
               reads the result as text with <code>tree</code>, fixes, and looks again. The tests that need a session (tray,
               notifications, D-Bus, a keyring) run in a box that comes and goes with the run.</p></li>
             <li><p class="who">You get</p><p>A shot of the finished dialog and green tests. <b>Your desktop never saw a
@@ -112,6 +112,7 @@
             <figcaption class="caption">One <code>look app</code>: a throwaway box, the app, a shortcut sent, its window
               shot, nothing left up.</figcaption></figure>
           <pre class="code"><span class="p">$</span> omabox look app --keys "ctrl+comma" -- ./build/app
+<span class="p">$</span> omabox press "Dark mode"   <span class="c"># by its name; says what changed</span>
 <span class="p">$</span> omabox tree --find "Dark mode" --window app   <span class="c"># text, not a shot</span>
 <span class="p">$</span> omabox run -- ctest --test-dir build --output-on-failure</pre>
         </div>

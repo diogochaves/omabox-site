@@ -55,11 +55,15 @@
     </div>
 
     <section class="grp" id="new" data-rail="new in" aria-labelledby="h-new" style="padding-top:56px">
-      <h2 id="h-new">New in <span id="newv">1.14</span>.</h2>
+      <h2 id="h-new">New in <span id="newv">1.19</span>.</h2>
       <div class="ws news">
         <div class="rels" role="tablist" aria-label="Releases">
           <span class="era" aria-hidden="true">1.x</span>
-          <button type="button" role="tab" id="nt-114" aria-controls="new-1.14" aria-selected="true" data-v="1.14"><b>1.14</b><span>try it, never install it</span></button>
+          <button type="button" role="tab" id="nt-119" aria-controls="new-1.19" aria-selected="true" data-v="1.19"><b>1.19</b><span>said, not silent</span></button>
+          <button type="button" role="tab" id="nt-117" aria-controls="new-1.17" aria-selected="false" tabindex="-1" data-v="1.17"><b>1.17</b><span>a ready package</span></button>
+          <button type="button" role="tab" id="nt-116" aria-controls="new-1.16" aria-selected="false" tabindex="-1" data-v="1.16"><b>1.16</b><span>press it by name</span></button>
+          <button type="button" role="tab" id="nt-115" aria-controls="new-1.15" aria-selected="false" tabindex="-1" data-v="1.15"><b>1.15</b><span>lend it to me</span></button>
+          <button type="button" role="tab" id="nt-114" aria-controls="new-1.14" aria-selected="false" tabindex="-1" data-v="1.14"><b>1.14</b><span>try it, never install it</span></button>
           <button type="button" role="tab" id="nt-113" aria-controls="new-1.13" aria-selected="false" tabindex="-1" data-v="1.13"><b>1.13</b><span>your shell, checked</span></button>
           <button type="button" role="tab" id="nt-110" aria-controls="new-1.10" aria-selected="false" tabindex="-1" data-v="1.10"><b>1.10</b><span>HOME in RAM</span></button>
           <button type="button" role="tab" id="nt-19" aria-controls="new-1.9" aria-selected="false" tabindex="-1" data-v="1.9"><b>1.9</b><span>subagents apart</span></button>
@@ -85,6 +89,39 @@
           <button type="button" role="tab" id="nt-010" aria-controls="new-0.1.0" aria-selected="false" tabindex="-1" data-v="0.1.0"><b>0.1.0</b><span>the first</span></button>
         </div>
         <div>
+          <div class="rel" id="new-1.19" role="tabpanel" aria-labelledby="nt-119" tabindex="0">
+            <p class="rmeta"><b>1.19.0</b> · 2026-12-29 · said, not silent · <a href="#v1.19.0">changelog →</a></p>
+            <ul class="hls">
+              <li><h3>A shot in the same call</h3><p><code>keys</code>, <code>click</code> and <code>press</code> take <code>--shot</code>: the screenshot once the screen has settled. <code>--after</code> gives a fixed pause instead, for a window that never settles.</p><pre><span class="p">$ </span>omabox keys --after 1s --shot a.png space</pre></li>
+              <li><h3>Why nothing opened</h3><p>A Vulkan app that opens no window on an NVIDIA card, a folder that isn't in the box, a config file a box never loads, a dialog that opened behind another window: each is said now.</p></li>
+              <li><h3>An app's unread count</h3><p>The badge an app sets on its icon is recorded with its notifications, and a wait can hold for it.</p><pre><span class="p">$ </span>omabox wait badge 'app.desktop: 3'</pre></li>
+              <li><h3>NVIDIA's real rate</h3><p>A box on NVIDIA says the rate its screen really runs at, 58.82 Hz where you ask for 60, and draws no faster.</p></li>
+            </ul>
+          </div>
+          <div class="rel" id="new-1.17" role="tabpanel" aria-labelledby="nt-117" tabindex="0">
+            <p class="rmeta"><b>1.17.0</b> · 2026-12-22 · a ready package · <a href="#v1.17.0">changelog →</a></p>
+            <ul class="hls">
+              <li><h3>A package for Arch and Omarchy</h3><p>Each release has one: download it, check its sum, <code>pacman -U</code>, <code>omabox setup</code>. No Rust and nothing to compile. <a href="install.html#install">How →</a></p><pre><span class="p">$ </span>sudo pacman -U ./omabox-*.pkg.tar.zst</pre></li>
+              <li><h3>Told of a new one, if you ask</h3><p><code>omabox doctor</code> can say when a newer omabox is out. It asks GitHub at most once a day, and only after you turn it on.</p><pre><span class="p">$ </span>omabox config update-check on</pre></li>
+            </ul>
+          </div>
+          <div class="rel" id="new-1.16" role="tabpanel" aria-labelledby="nt-116" tabindex="0">
+            <p class="rmeta"><b>1.16.0</b> · 2026-12-21 · press it by name · <a href="#v1.16.0">changelog →</a></p>
+            <ul class="hls">
+              <li><h3>Controls, by name</h3><p><code>controls</code> lists what can be pressed in a window, numbered. <code>press</code> presses, fills or chooses by number or name, through the app's own accessibility action, and prints what changed. <a href="develop.html#tree">More →</a></p><pre><span class="p">$ </span>omabox press "Dark mode"
+clicked at 950,75: 2 check box "Dark mode" [unchecked] (pointer)
+changed: 2 check box "Dark mode": states [unchecked] → [focused checked]</pre></li>
+              <li><h3>It asks for you</h3><p><code>ask</code> puts one notification on your desktop, with one button that lends you the box. Nothing opens until you press it.</p><pre><span class="p">$ </span>omabox ask "Please sign in to the test server" --wait</pre></li>
+            </ul>
+          </div>
+          <div class="rel" id="new-1.15" role="tabpanel" aria-labelledby="nt-115" tabindex="0">
+            <p class="rmeta"><b>1.15.0</b> · 2026-12-16 · lend it to me · <a href="#v1.15.0">changelog →</a></p>
+            <ul class="hls">
+              <li><h3>A box, lent to you</h3><p><code>peek --take</code> puts your keys and pointer in the agent's box, for a password, a 2FA code or a captcha. The agent's input is refused until you give it back.</p><pre><span class="p">$ </span>omabox peek --take</pre></li>
+              <li><h3>The guard covers more</h3><p><code>omarchy theme set</code> and the rest through <code>omarchy</code>, and <code>ydotool</code> and <code>dotool</code>, are refused in an agent's shell.</p></li>
+              <li><h3>A password stays hidden</h3><p><code>tree</code> never shows what a password field holds, only its length.</p></li>
+            </ul>
+          </div>
           <div class="rel" id="new-1.14" role="tabpanel" aria-labelledby="nt-114" tabindex="0">
             <p class="rmeta"><b>1.14.0</b> · 2026-12-09 · try it, never install it · <a href="#v1.14.0">changelog →</a></p>
             <ul class="hls">
@@ -289,7 +326,7 @@ packages over the box's /usr: waybar 0.16.0-3, with 11 the host lacks (...); eve
 
     <section class="grp" id="log" data-rail="every change" aria-labelledby="h-log">
       <h2 id="h-log">Every change, <i>release by release.</i></h2>
-      <p class="lead">omabox's <a href="<!-- changelog-url -->">CHANGELOG.md</a> at omabox <span class="ver">1.14.0</span>, the latest
+      <p class="lead">omabox's <a href="<!-- changelog-url -->">CHANGELOG.md</a> at omabox <span class="ver">1.19.0</span>, the latest
         release when this site was built. Update with <code>git pull &amp;&amp; ./install.sh</code>.</p>
       <div class="log" style="margin-top:12px">
         <!-- changelog -->

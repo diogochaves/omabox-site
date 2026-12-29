@@ -492,6 +492,7 @@ const header = cur => `<header class="top-bar sub">
 const ending = cur => `${cur.out === "install.html" ? "" : `
   <div class="inst">
     <h2>Give every agent <i>a desktop of its own.</i></h2>
+    <p class="req">On Arch and Omarchy, <a href="install.html#install">install the ready package</a>. On other distributions, or to build it yourself:</p>
     <div class="icmd"><code>git clone https://github.com/${REPO} &amp;&amp; cd omabox &amp;&amp; ./install.sh</code></div>
     <p class="req">Any Hyprland 0.56+ · fullest on Omarchy · AMD, Intel or NVIDIA · MIT</p>
     <div class="ctas"><a class="btn solid" href="install.html">Install guide</a><a class="btn" href="https://github.com/${REPO}">${ghMark}GitHub</a></div>

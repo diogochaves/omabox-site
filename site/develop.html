@@ -157,6 +157,22 @@ omabox check point settings</pre>
         <div class="card key"><div class="in"><span class="who f">tree --find</span><span class="n">~60</span><p>tokens, the one
           line that says</p></div></div>
       </div>
+      <div class="card key"><div class="in"><p class="who">Press it by name</p><h3>No coordinates to guess</h3>
+        <p><code>controls</code> lists what can be pressed, a number each. <code>press</code> takes the number or the name, ticks,
+          fills or chooses, and prints what changed. A number whose control was replaced is refused, never pressed.</p>
+        <pre class="code"><span class="p">$ </span>omabox controls
+<span class="o">1 text "Name" [focused editable]
+2 check box "Dark mode" [unchecked] (pointer)
+3 button "Save"</span>
+<span class="p">$ </span>omabox press Name --text "Ana"
+<span class="o">filled: 1 text "Name" [editable]
+changed: 1 text "Name": value none → "Ana"
+2 unchanged</span></pre></div></div>
+      <div class="card"><div class="in"><p class="who">What a press proves</p><h3>That it works, not that you can reach it</h3>
+        <p>Where the app offers it, <code>press</code> uses the control's own action, which works on a covered window too. To
+          test that a person could click it, use <code>--pointer</code>. Checked with GTK 3 and 4, Qt Widgets, Qt Quick and
+          Chromium pages with accessibility on.</p>
+        <pre class="code"><span class="p">$ </span>omabox press Save --pointer --shot</pre></div></div>
       <div class="card"><div class="in"><p class="who">A bar's text</p><h3>What a widget shows, without OCR</h3>
         <p>Omarchy's bar sets no accessibility roles, so <code>tree --layer</code> lists the text the shell draws instead,
           with where it is. <code>--find</code> finds what a widget shows, and <code>click --find</code> clicks it. Panels the
@@ -383,8 +399,11 @@ omabox check point settings</pre>
         <li>Real monitors: their modes, HDR and VRR, a real hotplug. A box's monitors are virtual.</li>
         <li>Several GPUs at once, real input devices, real sound devices, the system bus and suspend.</li>
         <li>The lock screen runs, but takes no real password.</li>
-        <li>wgpu apps (eframe's default renderer, iced, Bevy) don't start in a box on NVIDIA: use a GL renderer, or a box on
-          the AMD or Intel GPU.</li>
+        <li>Vulkan apps (Godot, and wgpu's: eframe's default renderer, iced, Bevy) open no window in a box on an NVIDIA card with
+          a screen connected, and omabox says so: use a GL renderer, or a box on the AMD or Intel GPU. On a card that drives
+          no screen they start.</li>
+        <li>A headless box on NVIDIA runs at a whole number of milliseconds a frame: ask for 60 Hz and it runs, and says, 58.82.</li>
+        <li>No gamepad: a box takes keys and the pointer only.</li>
         <li>A box turns PipeWire's realtime module off for its clients.</li>
         <li>Desktop integration outside a session (.desktop files, URL handlers, autostart), and systemd user units outside
           a <code>--systemd</code> box.</li>

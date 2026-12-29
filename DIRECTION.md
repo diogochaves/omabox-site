@@ -465,6 +465,19 @@ aijail.io's plain narrative and compare page as a reference.
   `user@omabox` in git too (/uses). `up --desktop plain --net isolated --pkg waybar --shell waybar` run against
   1.14.0 in a box: Waybar drew, 11 packages the host lacks laid in, the line the changelog tab quotes is its own.
   Omarchy's `test/shell` fails 3 of 300 files in a box since 1.9.0 (root-owned folders); still no page says it passes.
+- **For 1.19.0** (reviewed 2026-12-29, with 1.14.1 to 1.18.0): the home page says "New since 1.14: press a button by
+  its name", four highlights from 1.15 to 1.19 rather than one release's (Diogo's call: 1.19 alone is mostly fixes);
+  /changelog has a tab each for 1.19, 1.17, 1.16 and 1.15 (1.18 is fixes). Install leads with the ready package on
+  Arch and Omarchy, on the home page, the band, /install and `/install.md` (its download and sum check run as written
+  on 2026-12-29; the `pacman -U` line is the user's). passt 2026_12_23 stops every omabox before 1.19.0: said on
+  /install. /safety has SECURITY.md's 13 rules, each linked to its own section (the anchor is made from the rule's
+  title: check them when a title changes), and `omabox ask` as the one thing that reaches the screen unasked. Vulkan
+  apps on NVIDIA fail only with a screen connected to the card (1.14.1). Both ai-jail recipes run again with ai-jail
+  3.10.1 and omabox 1.19.0: a jailed foot drew in a box and saw no `~/.ssh`; through the broker, its maps given by
+  `--map`, a jailed shell ran up, ls `isolated`, run -d, windows, shot -o into its project, down; host, peek, ask and
+  `up --interactive` refused. The mise workaround is gone: ai-jail 3.3.1 fixed it (its release notes; `claude
+  --version` starts in a bare jail here, where `claude` is Arch's package, not a mise wrapper). The `controls` and
+  `press` output shown is from a small GTK 4 window in a plain box.
 
 ## Open
 

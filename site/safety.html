@@ -126,8 +126,9 @@
           <p>A private session bus, its own accessibility bus and a throwaway keyring that stores and reads secrets without
             prompts. No system bus, no real input devices, no audio unless <code>--audio</code> (then its own PipeWire, never
             yours).</p>
-          <p><code>/usr</code>, <code>/etc</code> and <code>/sys</code> are read-only, with no <code>sudo</code>, pacman or
-            polkit: nothing in a box installs packages, system config or rules. It can't see your host's processes.</p></div></div>
+          <p>Its whole <code>/</code> is read-only: a program writes in its HOME, <code>/tmp</code>, <code>/var/tmp</code>, its
+            runtime dir and what you mounted writable, nowhere else. With no <code>sudo</code>, pacman or polkit, nothing in a
+            box installs packages, system config or rules. It can't see your host's processes.</p></div></div>
         <div class="card"><div class="in"><h3>Its network</h3>
           <p>Every box has one of its own. By default (<code>--net connected</code>) it reaches the internet, your LAN and your
             host's servers. With <code>--net isolated</code> it has a loopback and the ports you <code>--allow</code>, nothing
@@ -152,6 +153,14 @@
           <p>A box you drive as a window (<code>omabox up --interactive</code>) holds one already-open connection to your
             compositor, never its socket, so nothing inside can open a window on your desktop. Keys go the other way: what you
             type into its window, the box reads.</p></div></div>
+        <div class="card"><div class="in"><h3>A box lent to you</h3>
+          <p>For a password or a 2FA code, <code>omabox peek --take</code> opens the agent's box in a window where your keys go in.
+            The agent's input is refused until you give it back; then the box's clipboard is cleared. What you typed stays in
+            that box, for whatever runs there.</p></div></div>
+        <div class="card"><div class="in"><h3>The one exception: <code>omabox ask</code></h3>
+          <p>An agent can put one notification on your desktop. omabox writes its title and its one button, "Open the box",
+            which lends you the box; the agent's message is plain text. Nothing opens until you press it, and a jailed agent
+            can't send one.</p></div></div>
       </div>
     </section>
 
@@ -168,7 +177,10 @@
       <div class="grid2" style="margin-top:14px">
         <div class="card ob"><div class="in"><p class="q">What it stops</p><h3>Accidents</h3>
           <ul class="yes"><li>A stray window, <code>hyprctl</code> or <code>grim</code>: it fails with an error the skill explains</li>
-            <li>Omarchy's theme, wallpaper and font commands (<code>omarchy-theme-set</code> and the rest), refused by name</li>
+            <li>Omarchy's theme, wallpaper and font commands, by name or through <code>omarchy</code> (<code>omarchy theme set</code>)</li>
+            <li><code>omarchy agent computer</code>, <code>browser</code> and <code>desktop</code>, where an Omarchy has them: they
+              work as you, with your files and accounts</li>
+            <li><code>ydotool</code>, <code>dotool</code> and <code>evemu</code>, which would move your real cursor and type into your window</li>
             <li>A link the agent opens: refused, with a note to give you the link, instead of landing in your browser</li>
             <li><code>quickshell kill</code>, <code>qs ipc</code> and <code>hyprctl -i</code>, which reach your shell or your
               Hyprland without a display</li>
@@ -178,7 +190,8 @@
             <li>Processes it starts outside its shell: a headed browser MCP opens on your desktop</li>
             <li>Writes to the files your shell watches (<code>shell.json</code>, <code>plugins/</code>): they change your real
               bar at once</li>
-            <li>Omarchy's own <code>omarchy</code> command (<code>omarchy theme set</code>…), and anything over the session bus</li>
+            <li>Any of those commands named by its full path (<code>/usr/bin/omarchy</code>, <code>/usr/bin/ydotool</code>), and
+              anything over the session bus</li>
             <li>Under Codex, the stand-ins above: it gets the variables only, unless you start it with
               <code>omabox guard exec -- codex</code></li></ul></div></div>
       </div>
@@ -211,22 +224,26 @@
     </section>
 
     <section class="grp" id="rules" data-rail="the rules">
-      <h2>Ten rules, each with the code that holds it <i>and the test that proves it.</i></h2>
+      <h2>Thirteen rules, each with the code that holds it <i>and the test that proves it.</i></h2>
       <p class="lead">omabox promises one thing: a box never reaches your real desktop. SECURITY.md lists each rule behind that
         promise, from "Hyprland never gets your seat" to "a connected box reaches no protected port", where omabox enforces it,
-        and which test proves it. They keep a box from reaching your desktop by mistake or through an app that misbehaves. They
+        and which test proves it. Before each release every rule has checks taken out on purpose, and its tests must then fail. The
+        rules keep a box from reaching your desktop by mistake or through an app that misbehaves. They
         are not a defence against code written to escape: <b>a box is not a security boundary.</b></p>
       <ol class="rules">
-        <li><a href="https://github.com/diogochaves/omabox/blob/main/SECURITY.md#the-rules"><b>S1</b><span>Hyprland never gets your seat.</span></a></li>
-        <li><a href="https://github.com/diogochaves/omabox/blob/main/SECURITY.md#the-rules"><b>S2</b><span>The box HOME is fake and holds no secrets.</span></a></li>
-        <li><a href="https://github.com/diogochaves/omabox/blob/main/SECURITY.md#the-rules"><b>S3</b><span>Secrets and live sockets are never mounted or copied in.</span></a></li>
-        <li><a href="https://github.com/diogochaves/omabox/blob/main/SECURITY.md#the-rules"><b>S4</b><span>Host code is read-only.</span></a></li>
-        <li><a href="https://github.com/diogochaves/omabox/blob/main/SECURITY.md#the-rules"><b>S5</b><span>Each box has its own namespaces and network.</span></a></li>
-        <li><a href="https://github.com/diogochaves/omabox/blob/main/SECURITY.md#the-rules"><b>S6</b><span>Teardown kills the box and nothing else.</span></a></li>
-        <li><a href="https://github.com/diogochaves/omabox/blob/main/SECURITY.md#the-rules"><b>S7</b><span>The tools that drive a box never follow it out.</span></a></li>
-        <li><a href="https://github.com/diogochaves/omabox/blob/main/SECURITY.md#the-rules"><b>S8</b><span>Input never reaches your desktop.</span></a></li>
-        <li><a href="https://github.com/diogochaves/omabox/blob/main/SECURITY.md#the-rules"><b>S9</b><span>An agent in ai-jail drives only its own boxes, and gets no more than its jail.</span></a></li>
-        <li><a href="https://github.com/diogochaves/omabox/blob/main/SECURITY.md#the-rules"><b>S10</b><span>A connected box reaches no protected port.</span></a></li>
+        <li><a href="https://github.com/diogochaves/omabox/blob/main/SECURITY.md#s1-hyprland-never-gets-your-seat"><b>S1</b><span>Hyprland never gets your seat.</span></a></li>
+        <li><a href="https://github.com/diogochaves/omabox/blob/main/SECURITY.md#s2-the-box-home-is-fake-and-holds-no-secrets"><b>S2</b><span>The box HOME is fake and holds no secrets.</span></a></li>
+        <li><a href="https://github.com/diogochaves/omabox/blob/main/SECURITY.md#s3-secrets-and-live-sockets-are-never-mounted-or-copied-in"><b>S3</b><span>Secrets and live sockets are never mounted or copied in.</span></a></li>
+        <li><a href="https://github.com/diogochaves/omabox/blob/main/SECURITY.md#s4-host-code-is-read-only"><b>S4</b><span>Host code is read-only.</span></a></li>
+        <li><a href="https://github.com/diogochaves/omabox/blob/main/SECURITY.md#s5-each-box-has-its-own-namespaces-and-network"><b>S5</b><span>Each box has its own namespaces and network.</span></a></li>
+        <li><a href="https://github.com/diogochaves/omabox/blob/main/SECURITY.md#s6-teardown-kills-the-box-and-nothing-else"><b>S6</b><span>Teardown kills the box and nothing else.</span></a></li>
+        <li><a href="https://github.com/diogochaves/omabox/blob/main/SECURITY.md#s7-the-tools-that-drive-a-box-never-follow-it-out"><b>S7</b><span>The tools that drive a box never follow it out.</span></a></li>
+        <li><a href="https://github.com/diogochaves/omabox/blob/main/SECURITY.md#s8-input-never-reaches-your-desktop"><b>S8</b><span>Input never reaches your desktop.</span></a></li>
+        <li><a href="https://github.com/diogochaves/omabox/blob/main/SECURITY.md#s9-an-agent-in-ai-jail-drives-only-its-own-boxes-and-gets-no-more-than-its-jail"><b>S9</b><span>An agent in ai-jail drives only its own boxes, and gets no more than its jail.</span></a></li>
+        <li><a href="https://github.com/diogochaves/omabox/blob/main/SECURITY.md#s10-a-connected-box-reaches-no-protected-port"><b>S10</b><span>A connected box reaches no protected port.</span></a></li>
+        <li><a href="https://github.com/diogochaves/omabox/blob/main/SECURITY.md#s11-up---pkg-changes-nothing-on-your-host-and-lays-in-only-what-pacmans-keyring-vouches-for"><b>S11</b><span><code>up --pkg</code> changes nothing on your host, and lays in only what pacman's keyring vouches for.</span></a></li>
+        <li><a href="https://github.com/diogochaves/omabox/blob/main/SECURITY.md#s12-an-aur-recipe-runs-only-inside-a-box-on-your-go-and-what-it-makes-is-marked-unsigned"><b>S12</b><span>An AUR recipe runs only inside a box, on your go, and what it makes is marked unsigned.</span></a></li>
+        <li><a href="https://github.com/diogochaves/omabox/blob/main/SECURITY.md#s13-omabox-ask-puts-one-notification-on-your-desktop-and-nothing-else-until-you-press-its-button"><b>S13</b><span><code>omabox ask</code> puts one notification on your desktop, and nothing else until you press its button.</span></a></li>
       </ol>
       <div class="ctas"><a class="btn solid" href="https://github.com/diogochaves/omabox/blob/main/SECURITY.md">Read SECURITY.md</a><a class="btn" href="https://github.com/diogochaves/omabox/security/advisories/new">Report a way around one (privately)</a></div>
     </section>
@@ -308,19 +325,17 @@
 <span class="p">$ </span>eval "$(omabox env)"   <span class="o"># Wayland clients now draw in the box</span>
 <span class="p">$ </span>ai-jail --gpu --rw-map "$WAYLAND_DISPLAY" \
     --env WAYLAND_DISPLAY -- ./build/app</pre>
-          <p class="caption">Tested with ai-jail 3.3.0 and omabox 1.5.3 on Linux, and before that with ai-jail 2.2.1, 2.6.2, 2.8.1, 2.10.0 and 2.12.0.</p></div></div>
+          <p class="caption">Tested with ai-jail 3.10.1 and omabox 1.19.0 on Linux, and before that with ai-jail 2.2.1 to 3.3.0.</p></div></div>
         <div class="card recipe"><div class="in"><h3>A jailed agent, driving boxes of its own</h3>
           <p>A jail can't start a box itself (its seccomp filter refuses new namespaces), so its <code>omabox</code> hands each
             command to a broker outside. Turn it on once, add the <code>ro_maps</code> it prints to ai-jail's global config
             (<code>~/.config/ai-jail/config.toml</code> since ai-jail 3.0), then start your agent in ai-jail as usual.</p>
           <pre class="code"><span class="p">$ </span>omabox broker on   <span class="o"># prints the ro_maps to add</span>
 <span class="p">$ </span>ai-jail claude</pre>
-          <p class="caption">Tested with ai-jail 3.3.0 and omabox 1.5.3 on Linux, and before that with ai-jail 2.2.1, 2.6.2, 2.8.1, 2.10.0 and 2.12.0.
+          <p class="caption">Tested with ai-jail 3.10.1 and omabox 1.19.0 on Linux, and before that with ai-jail 2.2.1 to 3.3.0.
             <code>omabox broker off</code> turns it off.</p>
-          <p>On Omarchy 4.5, <code>claude</code> and <code>codex</code> are mise wrappers, and ai-jail 3.3 maps mise's data
-            folder read-only, so the agent stops at <code>Read-only file system</code>. Until ai-jail lets mise take its lock,
-            give the jail a copy-on-write one:</p>
-          <pre class="code"><span class="p">$ </span>ai-jail --mise --overlay-map ~/.local/share/mise claude</pre></div></div>
+          <p>On Omarchy, <code>claude</code> and <code>codex</code> can be mise wrappers, and ai-jail 3.3.0 stops there with
+            <code>Read-only file system</code>: use 3.3.1 or later.</p></div></div>
       </div>
     </section>
 
@@ -332,13 +347,13 @@
         jail has.</p>
       <div class="grid2">
         <div class="card ob"><div class="in"><h3>In the jail, as outside</h3>
-          <ul class="yes"><li><code>up</code>, <code>run</code>, <code>shot</code>, <code>keys</code>, <code>click</code>, <code>wait</code> and the rest</li>
+          <ul class="yes"><li><code>up</code>, <code>run</code>, <code>shot</code>, <code>keys</code>, <code>press</code>, <code>wait</code> and the rest</li>
             <li><code>record</code>: the video, its marks and captions land in the jail's project, written by the agent's own <code>omabox</code></li>
             <li><code>ports</code>, for its own boxes: a port held by anything else is said to be taken, without naming who holds it</li>
             <li>git in a box started from a worktree</li></ul></div></div>
         <div class="card aj"><div class="in"><h3>Not from a jail</h3>
           <ul class="no"><li><code>omabox host</code>, which runs on your real desktop</li>
-            <li><code>peek</code> and interactive boxes, which open on your screen</li>
+            <li><code>peek</code>, <code>ask</code> and interactive boxes, which reach your screen</li>
             <li><code>up --net host</code>, and a copy of your own desktop (<code>--desktop desk</code>)</li>
             <li>The guard and <code>config</code> changes; which host ports you protect isn't shown to it</li>
             <li>Boxes you or another jail started</li></ul></div></div>
