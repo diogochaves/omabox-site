@@ -88,7 +88,7 @@
       <div class="two">
         <div class="card key span2"><div class="in"><h3>On Arch and Omarchy: the package</h3>
           <pre class="code"><span class="o"># in an empty folder</span>
-<span class="p">$ </span>v=<span class="ver">1.19.0</span>; at=https://github.com/diogochaves/omabox/releases/download/v$v
+<span class="p">$ </span>v=<span class="ver">1.20.0</span>; at=https://github.com/diogochaves/omabox/releases/download/v$v
 <span class="p">$ </span>curl -fLO $at/omabox-$v-1-x86_64.pkg.tar.zst -O $at/SHA256SUMS
 <span class="p">$ </span>sha256sum -c --ignore-missing SHA256SUMS          <span class="o"># must say OK</span>
 <span class="p">$ </span>sudo pacman -U ./omabox-$v-1-x86_64.pkg.tar.zst   <span class="o"># and what it needs from your repositories</span>
@@ -227,7 +227,7 @@ ok    tun            /dev/net/tun, a connected box's network
           one. Any distro needs Hyprland 0.56 or later with its Lua config. <a href="#need">Where it runs →</a></p></details>
         <details><summary>Does it work with my shell?</summary><p>Yes, one at a time: DMS, Noctalia, Caelestia, Waybar or a
           Quickshell config, as a plain box's bar (<code>up --desktop plain --shell CMD</code>) or with your whole desktop
-          copied into a box (<code>up --desktop desk</code>). <a href="desktops.html">Desktops →</a></p></details>
+          copied into a box (<code>up --desktop desk</code>), end-4's dots included. <a href="desktops.html">Desktops →</a></p></details>
         <details><summary>Is omabox part of Omarchy?</summary><p>No. omabox is an independent community project and is not
           made or endorsed by the Omarchy project. Report problems on
           <a href="https://github.com/diogochaves/omabox/issues">omabox's GitHub</a>, not to Omarchy.</p></details>

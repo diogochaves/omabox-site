@@ -55,11 +55,12 @@
     </div>
 
     <section class="grp" id="new" data-rail="new in" aria-labelledby="h-new" style="padding-top:56px">
-      <h2 id="h-new">New in <span id="newv">1.19</span>.</h2>
+      <h2 id="h-new">New in <span id="newv">1.20</span>.</h2>
       <div class="ws news">
         <div class="rels" role="tablist" aria-label="Releases">
           <span class="era" aria-hidden="true">1.x</span>
-          <button type="button" role="tab" id="nt-119" aria-controls="new-1.19" aria-selected="true" data-v="1.19"><b>1.19</b><span>said, not silent</span></button>
+          <button type="button" role="tab" id="nt-120" aria-controls="new-1.20" aria-selected="true" data-v="1.20"><b>1.20</b><span>worked with real apps</span></button>
+          <button type="button" role="tab" id="nt-119" aria-controls="new-1.19" aria-selected="false" tabindex="-1" data-v="1.19"><b>1.19</b><span>said, not silent</span></button>
           <button type="button" role="tab" id="nt-117" aria-controls="new-1.17" aria-selected="false" tabindex="-1" data-v="1.17"><b>1.17</b><span>a ready package</span></button>
           <button type="button" role="tab" id="nt-116" aria-controls="new-1.16" aria-selected="false" tabindex="-1" data-v="1.16"><b>1.16</b><span>press it by name</span></button>
           <button type="button" role="tab" id="nt-115" aria-controls="new-1.15" aria-selected="false" tabindex="-1" data-v="1.15"><b>1.15</b><span>lend it to me</span></button>
@@ -89,6 +90,15 @@
           <button type="button" role="tab" id="nt-010" aria-controls="new-0.1.0" aria-selected="false" tabindex="-1" data-v="0.1.0"><b>0.1.0</b><span>the first</span></button>
         </div>
         <div>
+          <div class="rel" id="new-1.20" role="tabpanel" aria-labelledby="nt-120" tabindex="0">
+            <p class="rmeta"><b>1.20.0</b> · 2026-12-30 · worked with real apps · <a href="#v1.20.0">changelog →</a></p>
+            <ul class="hls">
+              <li><h3>Tauri and Wails apps, by name</h3><p><code>tree</code>, <code>controls</code>, <code>press</code> and <code>click --find</code> read a WebKitGTK page now, so an agent works a Tauri or Wails app without guessing coordinates. <a href="develop.html#tree">More →</a></p><pre><span class="p">$ </span>omabox press Save</pre></li>
+              <li><h3>Files, from one app to another</h3><p>A file dragged or copied out of one app arrives in the next, in Qt 6.12 and GTK 4 apps too, which hand files over through the desktop portal.</p></li>
+              <li><h3>end-4's dots</h3><p>illogical-impulse comes up in a desk box with its shell, settings and colours. <a href="desktops.html#desk">Your own desk →</a></p><pre><span class="p">$ </span>omabox up --desktop desk</pre></li>
+              <li><h3>Past the splash screen</h3><p><code>run -d --wait</code> goes on to the app's next window when its first one closes, and says so when none comes.</p><pre><span class="p">$ </span>omabox run -d --wait -- libreoffice --writer</pre></li>
+            </ul>
+          </div>
           <div class="rel" id="new-1.19" role="tabpanel" aria-labelledby="nt-119" tabindex="0">
             <p class="rmeta"><b>1.19.0</b> · 2026-12-29 · said, not silent · <a href="#v1.19.0">changelog →</a></p>
             <ul class="hls">
@@ -326,7 +336,7 @@ packages over the box's /usr: waybar 0.16.0-3, with 11 the host lacks (...); eve
 
     <section class="grp" id="log" data-rail="every change" aria-labelledby="h-log">
       <h2 id="h-log">Every change, <i>release by release.</i></h2>
-      <p class="lead">omabox's <a href="<!-- changelog-url -->">CHANGELOG.md</a> at omabox <span class="ver">1.19.0</span>, the latest
+      <p class="lead">omabox's <a href="<!-- changelog-url -->">CHANGELOG.md</a> at omabox <span class="ver">1.20.0</span>, the latest
         release when this site was built. Update with <code>git pull &amp;&amp; ./install.sh</code>.</p>
       <div class="log" style="margin-top:12px">
         <!-- changelog -->

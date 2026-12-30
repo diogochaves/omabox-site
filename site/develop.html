@@ -148,7 +148,7 @@ omabox check point settings</pre>
       <div class="card key"><div class="in">
         <p><code>omabox tree</code> reads a window's accessibility tree: each control's role, name, text, value and state, with
           bounds a click takes. <code>tree --find 'dark mode'</code> prints the one line that answers the question. For GTK and
-          Qt apps, Chromium or Electron with accessibility on, and egui apps on eframe 0.37+.</p>
+          Qt apps, Tauri and Wails apps (WebKitGTK), Chromium or Electron with accessibility on, and egui apps on eframe 0.37+.</p>
         <pre class="code"><span class="p">$ </span>omabox tree --window app
 <span class="p">$ </span>omabox tree --window app --find 'dark mode'</pre></div></div>
       <div class="tok">
@@ -170,8 +170,8 @@ changed: 1 text "Name": value none → "Ana"
 2 unchanged</span></pre></div></div>
       <div class="card"><div class="in"><p class="who">What a press proves</p><h3>That it works, not that you can reach it</h3>
         <p>Where the app offers it, <code>press</code> uses the control's own action, which works on a covered window too. To
-          test that a person could click it, use <code>--pointer</code>. Checked with GTK 3 and 4, Qt Widgets, Qt Quick and
-          Chromium pages with accessibility on.</p>
+          test that a person could click it, use <code>--pointer</code>. Checked with GTK 3 and 4, Qt Widgets, Qt Quick,
+          WebKitGTK pages, and Chromium pages with accessibility on.</p>
         <pre class="code"><span class="p">$ </span>omabox press Save --pointer --shot</pre></div></div>
       <div class="card"><div class="in"><p class="who">A bar's text</p><h3>What a widget shows, without OCR</h3>
         <p>Omarchy's bar sets no accessibility roles, so <code>tree --layer</code> lists the text the shell draws instead,

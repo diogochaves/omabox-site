@@ -478,6 +478,13 @@ aijail.io's plain narrative and compare page as a reference.
   `up --interactive` refused. The mise workaround is gone: ai-jail 3.3.1 fixed it (its release notes; `claude
   --version` starts in a bare jail here, where `claude` is Arch's package, not a mise wrapper). The `controls` and
   `press` output shown is from a small GTK 4 window in a plain box.
+- **For 1.20.0** (reviewed 2026-12-30): mostly fixes, so the home page keeps its "New since 1.14" and its four highlights,
+  with the range moved to 1.15 to 1.20; /changelog has a 1.20 tab. WebKitGTK (Tauri, Wails) joins what `tree` and `press`
+  read (/develop), end-4's dots join the desk box's shells (/desktops, /install), and /desktops says a short password typed
+  into a Quickshell config's own source does go into a desk box (SECURITY.md, S3). Run against 1.20.0 in a box: `controls`
+  and `press` on a small WebKitGTK 6.0 page, and `run -d --wait -- libreoffice --writer`, which ended with the document open
+  in an Omarchy box and a plain one. Not run here: a file dragged between apps, end-4's dots (omabox's own tests and
+  changelog), the ai-jail recipes (their captions stay at 1.19.0).
 
 ## Open
 
