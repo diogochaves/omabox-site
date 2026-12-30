@@ -173,6 +173,13 @@ changed: 1 text "Name": value none → "Ana"
           test that a person could click it, use <code>--pointer</code>. Checked with GTK 3 and 4, Qt Widgets, Qt Quick,
           WebKitGTK pages, and Chromium pages with accessibility on.</p>
         <pre class="code"><span class="p">$ </span>omabox press Save --pointer --shot</pre></div></div>
+      <div class="card span2"><div class="in"><p class="who f">tree --absent</p><h3>Gone, not just unread</h3>
+        <p>A search that finds nothing also finds nothing when the app has died. <code>--absent</code> passes only when the
+          window is up, was read whole and holds no such text; otherwise it says what it could not know, with its own exit
+          code. <code>wait tree --gone --window-stays</code> waits for the same.</p>
+        <pre class="code"><span class="p">$ </span>omabox tree --window app --absent "Unsaved changes"
+<span class="o">absent: nothing in the window holds "Unsaved changes" (5 lines)</span>
+<span class="p">$ </span>omabox wait tree "Saving" --window app --gone --window-stays</pre></div></div>
       <div class="card"><div class="in"><p class="who">A bar's text</p><h3>What a widget shows, without OCR</h3>
         <p>Omarchy's bar sets no accessibility roles, so <code>tree --layer</code> lists the text the shell draws instead,
           with where it is. <code>--find</code> finds what a widget shows, and <code>click --find</code> clicks it. Panels the
@@ -303,7 +310,8 @@ changed: 1 text "Name": value none → "Ana"
       <div class="card key"><div class="in"><p class="who">Apps</p><h3>A new build, looked at, in one line</h3>
         <p>Rebuild, then the same <code>look app</code> line: it stops the copy it started before, launches the new build,
           waits until it has drawn, shoots its window and reads its output, Qt warnings and QML errors included. Exit 1 when
-          something logged an error. To keep driving it yourself, <code>run -d --replace</code> does the restart alone.</p>
+          something logged an error. To keep driving it yourself, <code>run -d --replace</code> does the restart alone.
+          When it crashes, <code>gdb --pid PID --watch</code> catches the next crash's backtrace.</p>
         <pre class="code"><span class="p">$ </span>make -C build && omabox look app -- ./build/app
 <span class="p">$ </span>omabox run -d --replace --wait -- ./build/app
 <span class="p">$ </span>omabox log run</pre></div></div>
@@ -401,7 +409,8 @@ changed: 1 text "Name": value none → "Ana"
         <li>The lock screen runs, but takes no real password.</li>
         <li>Vulkan apps (Godot, and wgpu's: eframe's default renderer, iced, Bevy) open no window in a box on an NVIDIA card with
           a screen connected, and omabox says so: use a GL renderer, or a box on the AMD or Intel GPU. On a card that drives
-          no screen they start.</li>
+          no screen they start. One that falls back to drawing on the CPU opens, and omabox says so when the app's log shows it: its
+          frame times are not the GPU's.</li>
         <li>A headless box on NVIDIA runs at a whole number of milliseconds a frame: ask for 60 Hz and it runs, and says, 58.82.</li>
         <li>No gamepad: a box takes keys and the pointer only.</li>
         <li>A box turns PipeWire's realtime module off for its clients.</li>

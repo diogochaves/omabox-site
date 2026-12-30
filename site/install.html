@@ -88,7 +88,7 @@
       <div class="two">
         <div class="card key span2"><div class="in"><h3>On Arch and Omarchy: the package</h3>
           <pre class="code"><span class="o"># in an empty folder</span>
-<span class="p">$ </span>v=<span class="ver">1.20.0</span>; at=https://github.com/diogochaves/omabox/releases/download/v$v
+<span class="p">$ </span>v=<span class="ver">1.21.0</span>; at=https://github.com/diogochaves/omabox/releases/download/v$v
 <span class="p">$ </span>curl -fLO $at/omabox-$v-1-x86_64.pkg.tar.zst -O $at/SHA256SUMS
 <span class="p">$ </span>sha256sum -c --ignore-missing SHA256SUMS          <span class="o"># must say OK</span>
 <span class="p">$ </span>sudo pacman -U ./omabox-$v-1-x86_64.pkg.tar.zst   <span class="o"># and what it needs from your repositories</span>
@@ -154,8 +154,9 @@ ok    tun            /dev/net/tun, a connected box's network
           <p><b>From source:</b></p>
           <pre class="code"><span class="p">$ </span>git pull && ./install.sh</pre>
           <p>Run it after a Hyprland upgrade too. <code>omabox --version</code> says which aquamarine boxes use. After an
-            upgrade the bar runs the old widget until the shell restarts; its panel says so. Boxes already up keep the Hyprland
-            config they started with: <code>omabox reload</code> gives one the new one. What changed in each release is in the
+            upgrade the bar runs the old widget until the shell restarts; its panel says so. Then start your boxes again
+            (<code>omabox down NAME</code>, then <code>up</code>): one already up keeps the tools and the Hyprland config it
+            started with, and <code>omabox reload</code> renews only the config. What changed in each release is in the
             <a href="changelog.html">changelog</a>.</p></div></div>
         <div class="card"><div class="in"><h3>Remove</h3>
           <pre class="code"><span class="p">$ </span>omabox down --all                         <span class="o"># every box</span>

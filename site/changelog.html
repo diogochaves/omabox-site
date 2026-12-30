@@ -55,11 +55,12 @@
     </div>
 
     <section class="grp" id="new" data-rail="new in" aria-labelledby="h-new" style="padding-top:56px">
-      <h2 id="h-new">New in <span id="newv">1.20</span>.</h2>
+      <h2 id="h-new">New in <span id="newv">1.21</span>.</h2>
       <div class="ws news">
         <div class="rels" role="tablist" aria-label="Releases">
           <span class="era" aria-hidden="true">1.x</span>
-          <button type="button" role="tab" id="nt-120" aria-controls="new-1.20" aria-selected="true" data-v="1.20"><b>1.20</b><span>worked with real apps</span></button>
+          <button type="button" role="tab" id="nt-121" aria-controls="new-1.21" aria-selected="true" data-v="1.21"><b>1.21</b><span>no false yes</span></button>
+          <button type="button" role="tab" id="nt-120" aria-controls="new-1.20" aria-selected="false" tabindex="-1" data-v="1.20"><b>1.20</b><span>worked with real apps</span></button>
           <button type="button" role="tab" id="nt-119" aria-controls="new-1.19" aria-selected="false" tabindex="-1" data-v="1.19"><b>1.19</b><span>said, not silent</span></button>
           <button type="button" role="tab" id="nt-117" aria-controls="new-1.17" aria-selected="false" tabindex="-1" data-v="1.17"><b>1.17</b><span>a ready package</span></button>
           <button type="button" role="tab" id="nt-116" aria-controls="new-1.16" aria-selected="false" tabindex="-1" data-v="1.16"><b>1.16</b><span>press it by name</span></button>
@@ -90,6 +91,17 @@
           <button type="button" role="tab" id="nt-010" aria-controls="new-0.1.0" aria-selected="false" tabindex="-1" data-v="0.1.0"><b>0.1.0</b><span>the first</span></button>
         </div>
         <div>
+          <div class="rel" id="new-1.21" role="tabpanel" aria-labelledby="nt-121" tabindex="0">
+            <p class="rmeta"><b>1.21.0</b> · 2026-12-30 · no false yes · <a href="#v1.21.0">changelog →</a></p>
+            <ul class="hls">
+              <li><h3>Gone, not just unread</h3><p><code>tree --absent</code> says a text is not in a window only when the window is up and was read whole. An app that died is no longer a pass. <a href="develop.html#tree">More →</a></p><pre><span class="p">$ </span>omabox tree --window app --absent "Unsaved changes"
+absent: nothing in the window holds "Unsaved changes" (5 lines)</pre></li>
+              <li><h3>Several shots, one picture</h3><p><code>sheet</code> puts the PNGs you have side by side, each named under it: an app at several sizes, in several themes or languages. It needs no box.</p><pre><span class="p">$ </span>omabox sheet dark.png light.png -o both.png</pre></li>
+              <li><h3>Every window one press opened</h3><p><code>press</code> names each of them, not only the first.</p></li>
+              <li><h3>Try a shell, by its package</h3><p>The guide now has the command for Dux Shell, Noctalia and Waybar, laid over a box and never installed. <a href="https://github.com/diogochaves/omabox/blob/main/docs/trying-a-shell.md">The guide →</a></p><pre><span class="p">$ </span>omabox up try --desktop plain --net isolated \
+    --pkg noctalia --shell noctalia</pre></li>
+            </ul>
+          </div>
           <div class="rel" id="new-1.20" role="tabpanel" aria-labelledby="nt-120" tabindex="0">
             <p class="rmeta"><b>1.20.0</b> · 2026-12-30 · worked with real apps · <a href="#v1.20.0">changelog →</a></p>
             <ul class="hls">
@@ -336,7 +348,7 @@ packages over the box's /usr: waybar 0.16.0-3, with 11 the host lacks (...); eve
 
     <section class="grp" id="log" data-rail="every change" aria-labelledby="h-log">
       <h2 id="h-log">Every change, <i>release by release.</i></h2>
-      <p class="lead">omabox's <a href="<!-- changelog-url -->">CHANGELOG.md</a> at omabox <span class="ver">1.20.0</span>, the latest
+      <p class="lead">omabox's <a href="<!-- changelog-url -->">CHANGELOG.md</a> at omabox <span class="ver">1.21.0</span>, the latest
         release when this site was built. Update with <code>git pull &amp;&amp; ./install.sh</code>.</p>
       <div class="log" style="margin-top:12px">
         <!-- changelog -->

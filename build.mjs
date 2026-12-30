@@ -512,7 +512,8 @@ const rail = (src, page) => {
 
 const notes = JSON.parse(await readFile("site/commands.json", "utf8"));
 const help = parseHelp(await atRelease("crates/omabox/src/help.txt").catch(async () => helpText(await atRelease("bin/omabox")))), grouped = groupCommands(help, notes);
-const changelog = await atRelease("CHANGELOG.md");
+// Its links to the repo's own files lead to GitHub: the site has no /docs.
+const changelog = (await atRelease("CHANGELOG.md")).replace(/\]\((?![a-z]+:|#|\/)([^)\s]+)\)/g, (_, p) => `](https://github.com/${REPO}/blob/v${version}/${p})`);
 // What fills each page's <!-- markers -->, as HTML for the page and as Markdown for its twin.
 const generated = {
   "commands.html": { commands: commandsHtml(help, notes, grouped) },
@@ -529,7 +530,7 @@ const fill = (html, page) => {
   html = release(html);
   for (const [k, v] of Object.entries(generated[page.src] || {})) {
     if (!html.includes(`<!-- ${k} -->`)) throw new Error(`site/${page.src}: no <!-- ${k} --> marker`);
-    html = html.replace(`<!-- ${k} -->`, v);
+    html = html.replace(`<!-- ${k} -->`, () => v);   // a function: help text holds `$'`, which a string would expand
   }
   return html;
 };
@@ -552,7 +553,7 @@ for (const page of PAGES) {
     try {
       const tiles = await contributors();
       if (!tiles.length) throw new Error("no contributors left after filtering");
-      rest = rest.replace(/[ \t]*<!-- contributors:[^]*?<!-- \/contributors -->/, tiles.join("\n"));
+      rest = rest.replace(/[ \t]*<!-- contributors:[^]*?<!-- \/contributors -->/, () => tiles.join("\n"));
       console.log(`contributors: ${tiles.length}`);
     } catch (e) {
       console.warn(`contributors: kept the list in site/omabox.html (${e.message})`);
@@ -565,7 +566,7 @@ for (const page of PAGES) {
     const src = fill(source, page);
     const style = src.match(/<style>[^]*?<\/style>/)?.[0] || "";
     const main = src.slice(src.indexOf("<main")).replace('<div class="head">', '<div class="head" id="top">')
-      .replace(/<\/main>\s*$/, `${ending(page)}\n\n${footer}\n${landing}\n${railScript}\n</main>`);
+      .replace(/<\/main>\s*$/, () => `${ending(page)}\n\n${footer}\n${landing}\n${railScript}\n</main>`);
     doc = `${head(page)}${fonts}\n${style}\n</head>\n<body>\n${sprite}\n\n${header(page)}\n\n${rail(src, page)}\n\n${main}\n</body>\n</html>\n`;
   }
   await writeFile(`${OUT}/${page.out}`, links(doc).replace(/ data-(?:md|rail)="[^"]*"/g, ""));

@@ -485,6 +485,15 @@ aijail.io's plain narrative and compare page as a reference.
   and `press` on a small WebKitGTK 6.0 page, and `run -d --wait -- libreoffice --writer`, which ended with the document open
   in an Omarchy box and a plain one. Not run here: a file dragged between apps, end-4's dots (omabox's own tests and
   changelog), the ai-jail recipes (their captions stay at 1.19.0).
+- **For 1.21.0** (reviewed 2026-12-30): fixes to answers that were wrong, so the home page keeps its "New since 1.14" and its
+  four highlights, with the range moved to 1.15 to 1.21; /changelog has a 1.21 tab. `tree --absent` has a card on /develop,
+  `sheet` is on /commands and in /uses' themes example, and is refused from a jail (/safety, SECURITY.md S9). /desktops links
+  omabox's guide to trying a shell. Run against 1.21.0 in a plain box: `tree --absent` on a small GTK 4 window (the text
+  there: 1; hidden: 0, the line the pages quote; the app stopped: 2), `wait tree --gone --window-stays`, `press`, `sheet`,
+  `gdb --pid --watch` on an app that crashes. Not run here: the guide's `--pkg` commands (omabox's docs ran them the same day), an
+  app that falls back to the CPU on NVIDIA, the ai-jail recipes (their captions stay at 1.19.0). Fixed in the build: /commands
+  had the page's own source pasted into it twice (a `$'` in the help text, live since 1.20.0 at the latest), and the
+  changelog's links to the repo's files led to the home page. /install says to start boxes again after a source update.
 
 ## Open
 
