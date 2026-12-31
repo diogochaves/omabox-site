@@ -494,6 +494,12 @@ aijail.io's plain narrative and compare page as a reference.
   app that falls back to the CPU on NVIDIA, the ai-jail recipes (their captions stay at 1.19.0). Fixed in the build: /commands
   had the page's own source pasted into it twice (a `$'` in the help text, live since 1.20.0 at the latest), and the
   changelog's links to the repo's files led to the home page. /install says to start boxes again after a source update.
+- **For 1.22.0** (reviewed 2026-12-31): right answers, speed and the guard, so the home page keeps its "New since 1.14" and its
+  four highlights, with the range moved to 1.15 to 1.22; /changelog has a 1.22 tab. /safety says how an outdated guard shows
+  itself and that omabox never changes an agent's settings by itself; /install says why only `doctor --smoke` is sure. The
+  speed line is omabox's own speed run against 1.21.0 (the same day: `windows` -43 %, `tree` -46 %, `controls` -52 %, `press` -17 %).
+  The guard's message was seen in live Claude Code and Codex sessions. Not run here: two windows of one title (omabox's own
+  tests), the ai-jail recipes (their captions stay at 1.19.0).
 
 ## Open
 

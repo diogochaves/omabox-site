@@ -55,11 +55,12 @@
     </div>
 
     <section class="grp" id="new" data-rail="new in" aria-labelledby="h-new" style="padding-top:56px">
-      <h2 id="h-new">New in <span id="newv">1.21</span>.</h2>
+      <h2 id="h-new">New in <span id="newv">1.22</span>.</h2>
       <div class="ws news">
         <div class="rels" role="tablist" aria-label="Releases">
           <span class="era" aria-hidden="true">1.x</span>
-          <button type="button" role="tab" id="nt-121" aria-controls="new-1.21" aria-selected="true" data-v="1.21"><b>1.21</b><span>no false yes</span></button>
+          <button type="button" role="tab" id="nt-122" aria-controls="new-1.22" aria-selected="true" data-v="1.22"><b>1.22</b><span>the one you meant</span></button>
+          <button type="button" role="tab" id="nt-121" aria-controls="new-1.21" aria-selected="false" tabindex="-1" data-v="1.21"><b>1.21</b><span>no false yes</span></button>
           <button type="button" role="tab" id="nt-120" aria-controls="new-1.20" aria-selected="false" tabindex="-1" data-v="1.20"><b>1.20</b><span>worked with real apps</span></button>
           <button type="button" role="tab" id="nt-119" aria-controls="new-1.19" aria-selected="false" tabindex="-1" data-v="1.19"><b>1.19</b><span>said, not silent</span></button>
           <button type="button" role="tab" id="nt-117" aria-controls="new-1.17" aria-selected="false" tabindex="-1" data-v="1.17"><b>1.17</b><span>a ready package</span></button>
@@ -91,6 +92,15 @@
           <button type="button" role="tab" id="nt-010" aria-controls="new-0.1.0" aria-selected="false" tabindex="-1" data-v="0.1.0"><b>0.1.0</b><span>the first</span></button>
         </div>
         <div>
+          <div class="rel" id="new-1.22" role="tabpanel" aria-labelledby="nt-122" tabindex="0">
+            <p class="rmeta"><b>1.22.0</b> · 2026-12-31 · the one you meant · <a href="#v1.22.0">changelog →</a></p>
+            <ul class="hls">
+              <li><h3>The right one of two windows</h3><p>Two windows of an app with the same title, like two new documents, each have their own <code>tree</code>, <code>controls</code> and <code>press</code>. When omabox can't tell them apart it says so and presses nothing.</p></li>
+              <li><h3>Less waiting</h3><p>Most commands an agent repeats take 15 to 50 % less time than in 1.21: <code>windows</code>, <code>tree</code> and <code>controls</code> about half.</p></li>
+              <li><h3>Your word comes first</h3><p>Ask for an app on your real desktop, or for no box at all, in the chat or in your instruction file, and the skill tells the agent to do that.</p></li>
+              <li><h3>A guard that keeps up</h3><p>What the guard tells your agents now comes with each update, and an outdated guard says so on your screen. If you use it, renew it once. <a href="safety.html#guard">The guard →</a></p><pre><span class="p">$ </span>omabox guard on</pre></li>
+            </ul>
+          </div>
           <div class="rel" id="new-1.21" role="tabpanel" aria-labelledby="nt-121" tabindex="0">
             <p class="rmeta"><b>1.21.0</b> · 2026-12-30 · no false yes · <a href="#v1.21.0">changelog →</a></p>
             <ul class="hls">
@@ -348,7 +358,7 @@ packages over the box's /usr: waybar 0.16.0-3, with 11 the host lacks (...); eve
 
     <section class="grp" id="log" data-rail="every change" aria-labelledby="h-log">
       <h2 id="h-log">Every change, <i>release by release.</i></h2>
-      <p class="lead">omabox's <a href="<!-- changelog-url -->">CHANGELOG.md</a> at omabox <span class="ver">1.21.0</span>, the latest
+      <p class="lead">omabox's <a href="<!-- changelog-url -->">CHANGELOG.md</a> at omabox <span class="ver">1.22.0</span>, the latest
         release when this site was built. Update with <code>git pull &amp;&amp; ./install.sh</code>.</p>
       <div class="log" style="margin-top:12px">
         <!-- changelog -->

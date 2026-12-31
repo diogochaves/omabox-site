@@ -88,7 +88,7 @@
       <div class="two">
         <div class="card key span2"><div class="in"><h3>On Arch and Omarchy: the package</h3>
           <pre class="code"><span class="o"># in an empty folder</span>
-<span class="p">$ </span>v=<span class="ver">1.21.0</span>; at=https://github.com/diogochaves/omabox/releases/download/v$v
+<span class="p">$ </span>v=<span class="ver">1.22.0</span>; at=https://github.com/diogochaves/omabox/releases/download/v$v
 <span class="p">$ </span>curl -fLO $at/omabox-$v-1-x86_64.pkg.tar.zst -O $at/SHA256SUMS
 <span class="p">$ </span>sha256sum -c --ignore-missing SHA256SUMS          <span class="o"># must say OK</span>
 <span class="p">$ </span>sudo pacman -U ./omabox-$v-1-x86_64.pkg.tar.zst   <span class="o"># and what it needs from your repositories</span>
@@ -116,7 +116,8 @@
         <div class="card span2"><div class="in"><h3>A box that won't start: <code>omabox doctor</code></h3>
           <p>It checks what a box needs (Hyprland and its config, bubblewrap, pasta, user namespaces, the render nodes, the
             programs a box runs) and, for each one that fails, prints the line that installs it for your distribution. It
-            changes nothing. <code>--smoke</code> also starts a box, takes a shot and takes it down; <code>--json</code> for a
+            changes nothing. <code>--smoke</code> also starts a box, takes a shot and takes it down, the only way to be sure: a
+            program newer than your omabox can pass every check and start no box. <code>--json</code> for a
             script.</p>
           <pre class="code"><span class="p">$ </span>omabox doctor
 <span class="o">ok    hyprland       Hyprland 0.57.2 (Lua config)

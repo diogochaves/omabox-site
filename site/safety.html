@@ -195,6 +195,9 @@
             <li>Under Codex, the stand-ins above: it gets the variables only, unless you start it with
               <code>omabox guard exec -- codex</code></li></ul></div></div>
       </div>
+      <p class="note">omabox never changes your agents' settings by itself. When an update changes the guard, the old one keeps
+        working and says on your screen, in Claude Code and Codex, that it needs <code>omabox guard on</code> again. A guard from
+        1.21 or older tells you only in Claude Code; in Codex, only the agent hears it.</p>
       <p class="note">Everything it sets for each agent, and the full list: <a href="https://github.com/diogochaves/omabox/blob/main/docs/guard.md">docs/guard.md</a>.
         For a fence, run the agent in <a href="#ai-jail">ai-jail</a>.</p>
     </section>
