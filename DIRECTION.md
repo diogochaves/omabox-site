@@ -500,6 +500,12 @@ aijail.io's plain narrative and compare page as a reference.
   speed line is omabox's own speed run against 1.21.0 (the same day: `windows` -43 %, `tree` -46 %, `controls` -52 %, `press` -17 %).
   The guard's message was seen in live Claude Code and Codex sessions. Not run here: two windows of one title (omabox's own
   tests), the ai-jail recipes (their captions stay at 1.19.0).
+- **How long a command takes** (Diogo, 2026-12-31): a section on /how-it-works, not the home page, with omabox's own times only: no
+  other tool, no older version. The times are medians of `test/bench/speed.sh` on 1.22.0, rounded so a quiet run and a busy one both
+  back them; run it again when a release moves one. Why a press waits: 75 actions recorded five times each (omabox's
+  `.local/speed-2026-12-30/waits/`). Halving the 300 ms saves 0.17 s an action and misses 32 late changes of 220, not 28. The
+  miss rate stays off the page (the actions were picked for late changes), and so does any "in X sessions": the past
+  sessions were read for tokens, not for waits.
 
 ## Open
 

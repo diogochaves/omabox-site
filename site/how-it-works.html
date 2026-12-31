@@ -1,6 +1,6 @@
 <style>
 /* /how-it-works: the four steps, what a box is, what it keeps off your desktop and how, what it gets,
-   agents on their own, one box per session, looking inside. Hardening, ports and the rules: /safety */
+   agents on their own, how long a command takes, one box per session, looking inside. Hardening, ports and the rules: /safety */
 
 /* the four steps: an agent's session beside its box, the step on screen lit below (12 s, 3 s a step) */
 .life { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 14px; padding: 14px; }
@@ -48,6 +48,15 @@
 @media (min-width: 1100px) { .nevergrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .nv .what { position: relative; justify-self: start; font: 500 11.5px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
 .nv .what::after { content: ""; position: absolute; left: -2px; right: -2px; top: 52%; height: 1.5px; background: var(--red); box-shadow: 0 0 8px var(--red); }
+
+/* what a command takes */
+.speed { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .speed { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } }
+.times { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.45; color: var(--ink-2); }
+.times th { text-align: left; font: 500 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding: 0 0 10px; }
+.times td { padding: 9px 0; border-top: 1px solid var(--line); vertical-align: top; }
+.times th:last-child, .times td:last-child { text-align: right; white-space: nowrap; padding-left: 14px; }
+.times td:last-child { font: 500 14px/1.55 var(--mono); color: var(--ink); font-variant-numeric: tabular-nums; }
 
 /* what a box gets: in it, off until you ask, never */
 .fence ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 9px; font-size: 15px; color: var(--ink-2); }
@@ -201,6 +210,31 @@
         <div class="card optin"><div class="in"><p class="tag">Opt-in</p><h3>Report what omabox got wrong</h3><p><code>omabox setup --feedback-skill</code> adds <code>/omabox-feedback</code>. Your agent looks back through the session for omabox failures, takes your paths, names and tokens out, and files them on your yes.</p>
           <pre class="code"><span class="p">$ </span>omabox setup --feedback-skill</pre></div></div>
       </div>
+    </section>
+
+    <section class="grp" id="speed">
+      <h2>Answers in milliseconds, <i>then waits when it matters.</i></h2>
+      <p class="lead">Reading the screen is close to instant. After a press, omabox holds its answer until the screen is still.</p>
+      <div class="speed">
+        <div class="card"><div class="in">
+          <table class="times"><thead><tr><th>What the agent does</th><th>Takes about</th></tr></thead><tbody>
+            <tr><td>List the windows: <code>windows</code></td><td>10 ms</td></tr>
+            <tr><td>Read a window as text: <code>tree</code></td><td>20 ms</td></tr>
+            <tr><td>List its buttons and fields: <code>controls</code></td><td>20 ms</td></tr>
+            <tr><td>Take a window's screenshot: <code>shot --window</code></td><td>160 ms</td></tr>
+            <tr><td>Press a button and say what changed: <code>press</code></td><td>450 ms</td></tr>
+            <tr><td>The same press, without waiting: <code>press --no-changes</code></td><td>50 ms</td></tr>
+          </tbody></table></div></div>
+        <div class="card"><div class="in"><h3>Why a press waits</h3>
+          <p>An answer that comes too early shows the screen as it was. The agent then presses again, or reports a bug that isn't
+            there, and putting that right takes another model turn. So <code>press</code> returns once nothing has changed for
+            300 ms, or after 2 s if nothing changes at all.</p>
+          <p>We recorded the screen after 75 actions in five groups of apps, five times each. Waiting half as long would save
+            under 0.2 s an action and miss more of the changes that come late.</p></div></div>
+      </div>
+      <p class="caption">Medians with omabox 1.22.0 on a Ryzen 7 9800X3D, its boxes on the integrated GPU, with small test windows; a
+        large window takes longer (1600 nodes: about 0.25 s to read). Time yours from a clone:
+        <a href="https://github.com/diogochaves/omabox/tree/main/test/bench#the-speed-run"><code>test/bench/speed.sh</code></a>.</p>
     </section>
 
     <section class="grp" id="parallel">
